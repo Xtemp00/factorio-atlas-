@@ -17,8 +17,13 @@ function validStudies(v){
  return v===undefined||!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,n])=>
  Object.hasOwn(techBook,k)&&(typeof n==='boolean'||n==='legacy'));
 }
+const edgeTech='stellar-discovery-solar-system-edge';
 function migrateStudies(v){
- if(v.research)return v;
+ if(v.research){
+  // En 2.0, la recherche du prométhium ouvrait aussi la limite du système. Le jeu l'accorde de la même façon.
+  if(v.research['promethium-science-pack']&&v.research[edgeTech]===undefined)v.research[edgeTech]='legacy';
+  return v;
+ }
  v.research={};
  // An old completed milestone must stay complete. Label inferred unlocks explicitly.
  for(let i=0;i<core.length;i++){
@@ -93,8 +98,9 @@ const studyActions={
  'cryogenic-science-pack':'Fabrique 1 usine cryogénique sur Aquilo.',
  'railgun':'Débloque le canon, sa tourelle et les munitions pour les énormes astéroïdes.',
  'captivity':'Fabrique les fusées de capture. Prépare une livraison de bioflux frais sur Nauvis.',
- 'biter-egg-handling':'Capture un nid de déchiqueteurs sur Nauvis avec une fusée de capture. Nourris-le au bioflux.',
- 'promethium-science-pack':'Débloque la limite du système solaire et la planète brisée. Tu peux gagner avant de fabriquer la première fiole de prométhium.',
+ 'biter-egg-handling':'Capture un nid de déchiqueteurs sur Nauvis avec une fusée de capture. Nourris-le au bioflux. Les recettes liées aux œufs se débloquent ici.',
+ 'stellar-discovery-solar-system-edge':'Débloque la limite du système solaire, la destination de la victoire. Il faut la fusion et le canon électromagnétique. Aucun nid capturé n’est nécessaire.',
+ 'promethium-science-pack':'Débloque la recette du prométhium et la planète brisée. Cette recherche est facultative et vient après la victoire.',
  'uranium-mining':'Prépare des foreuses électriques et une alimentation en acide sulfurique.',
  'uranium-processing':'Extrais du minerai d’uranium. Lance ensuite les centrifugeuses pour obtenir de l’uranium 235.',
  biolab:'Réserve 3 unités d’uranium 235 et 10 œufs pour chaque laboratoire biologique.',
@@ -119,8 +125,8 @@ const studyTips={
  34:'Les rochers fournissent le premier tungstène. La grande foreuse du calcul correspond au régime continu, après construction de la fonderie.',
  38:'La tour de chauffage se débloque sur Gléba. Vérifie ce déblocage avant la recherche d’Aquilo et le départ du vaisseau.',
  43:'Livre les premières fioles cryogéniques pour financer les processeurs quantiques.',
- 48:'La recherche du prométhium débloque la destination de victoire. Aucun pack de prométhium n’est nécessaire pour la financer.',
- 50:'Commence le traitement de l’uranium le plus tôt possible. Les 10 laboratoires consomment 30 unités d’uranium 235 au total.'
+ 48:'Cette recherche consomme 1 000 fioles de chacune des dix sciences affichées. Constitue le stock avant de lancer les derniers essais en vol.',
+ 50:'La capture d’un nid précède la recherche des biolaboratoires. Commence le traitement de l’uranium le plus tôt possible. Les 10 laboratoires consomment 30 unités d’uranium 235 au total.'
 };
 const studyPhases={
  5:'Dès les premières fioles vertes',10:'Dès les premières fioles bleues',15:'Au premier lancement',18:'Avant le départ pour Fulgora',
@@ -148,7 +154,7 @@ function studyItem(k,pos){
  <span class="box">${ok?ico('check',16):''}</span>
  <span class="techCopy"><span class="techTitle"><small>${pad(pos)}</small> ${esc(t.title)}</span>
  ${studyCost(k)}${studyActions[k]?`<span class="techAction">${studyActions[k]}</span>`:''}
- ${state.research[k]==='legacy'?'<span class="techAction">Repris du jalon validé dans ton ancien journal.</span>':''}</span></button>`
+ ${state.research[k]==='legacy'?'<span class="techAction">Repris de ton ancien journal.</span>':''}</span></button>`
 }
 function studyBudget(keys){
  const packs={},seconds=keys.reduce((sum,k)=>{
@@ -198,7 +204,7 @@ function studyShortcut(i){
 }
 function studyGuide(){
  const i=state.i;
- popup('Technologies · Jalon '+pad(i+1),`<p class="fine">Space Age 2.0.77 · Coût ×1. Les recherches sont classées dans l’ordre du parcours. Les coches viennent de ton journal. Les déblocages par action se font en jeu, sans fioles. Sélectionne un jalon pour y valider une technologie.</p>
+ popup('Technologies · Jalon '+pad(i+1),`<p class="fine">Space Age 2.1.28 · Coût ×1. Les recherches sont classées dans l’ordre du parcours. Les coches viennent de ton journal. Les déblocages par action se font en jeu, sans fioles. Sélectionne un jalon pour y valider une technologie.</p>
  <div class="studyTools"><label>Afficher<select id="studyMode" onchange="fillStudies()"><option value="stage">Ce jalon et ses prérequis</option><option value="fresh">Nouveautés du jalon</option><option value="all">Tout le parcours</option></select></label>
  <label>Rechercher<input type="search" id="findStudy" placeholder="Foreuse, pétrole, science…" oninput="fillStudies()"></label></div>
  <div id="studyResults"></div>`);

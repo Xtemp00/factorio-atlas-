@@ -80,7 +80,7 @@ stage('Science spatiale','Fabrique les fioles blanches directement sur ta platef
 'asteroid-collector|Collecter les astéroïdes|Place les collecteurs en bordure, filtre les trois familles et limite les stocks.',
 'crusher|Concasser et fondre|Installe un concasseur par type au minimum et fonds le minerai dans {iron-plate} four(s) électrique(s).',
 'space-science-pack|Expédier la science blanche|Oriente {space-science-pack} assembleur(s) vers le hub. Confirme la livraison sur Nauvis.'
-],'La collecte varie selon l’orbite et la couverture. Les besoins en fragments sont bruts. Chaque concassage standard a 20 % de chance de restituer un fragment, à réinjecter en priorité.',{'iron-plate':'electric-furnace'});
+],'La collecte varie selon l’orbite et la couverture. Les besoins en fragments sont bruts. Chaque concassage standard a 30 % de chance de restituer un fragment, à réinjecter en priorité.',{'iron-plate':'electric-furnace'});
 stage('Vaisseau interplanétaire','Rends le vaisseau autonome avant la traversée vers Vulcanus.',{'thruster-fuel':900,'thruster-oxidizer':900,'firearm-magazine':15},'ice-melting thruster-fuel thruster-oxidizer iron-plate firearm-magazine',[
 'thruster|Installer la propulsion|Place les propulseurs à l’arrière et laisse leur échappement dégagé.',
 'ice|Séparer les fluides|Fais fondre la glace puis réserve des circuits indépendants au carburant et au comburant.',
@@ -165,7 +165,7 @@ stage('Science cryogénique','Produis les fioles glacées et les processeurs qua
 ],'L’apport de fluide chaud affiché déduit déjà les retours de la science et des processeurs. Ces usines cryogéniques ne disposent pas de productivité native.');
 zone('Espace lointain','Orbite');
 stage('Aux confins du système','Prépare un vaisseau autonome et atteins la limite du système solaire.',{'railgun-ammo':6,rocket:30,'firearm-magazine':60},'explosives railgun-ammo rocket firearm-magazine',[
-'biter-egg|Débloquer la frontière|Capture un nid sur Nauvis après la recherche de captivité. Avec la manipulation des œufs et la fusion, recherche la science au prométhium pour ouvrir les deux dernières destinations.',
+'railgun-turret|Débloquer la frontière|Recherche le canon électrique et la fusion, puis la limite du système solaire. La capture d’un nid n’est plus nécessaire pour gagner.',
 'fusion-reactor|Sécuriser l’énergie|Renforce l’alimentation loin du Soleil. Si tu installes la fusion, charge assez de cellules et amorce le refroidissement.',
 'crusher|Maintenir les ressources|Utilise le traitement avancé des astéroïdes pour produire cuivre, soufre et calcite. Prépare charbon, acier et câbles.',
 'railgun-turret|Échelonner les défenses|Cible les énormes astéroïdes au canon électrique, les gros aux roquettes et les moyens aux tourelles classiques.',
@@ -174,6 +174,6 @@ stage('Aux confins du système','Prépare un vaisseau autonome et atteins la lim
 stage('Au-delà de la victoire','Rapporte les fragments de prométhium pour poursuivre les recherches infinies.',{'promethium-science-pack':10},'promethium-science-pack',[
 'promethium-asteroid-chunk|Collecter les fragments|Engage la route vers la planète brisée puis fais demi-tour avant d’épuiser les réserves.',
 'quantum-processor|Préparer les processeurs|Charge les processeurs quantiques d’Aquilo et installe une usine cryogénique à bord.',
-'biter-egg|Charger les œufs en dernier|Retourne près de Nauvis pour embarquer des œufs frais issus de nids captifs nourris au bioflux.',
+'biter-egg|Charger les œufs en dernier|Capture un nid sur Nauvis, recherche la science au prométhium, puis retourne près de Nauvis pour embarquer des œufs frais issus de nids captifs nourris au bioflux.',
 'promethium-science-pack|Fabriquer en orbite|Consomme rapidement les œufs, redescends les fioles et lance la recherche de productivité.'
 ],'Étape facultative. Une fournée exige 25 fragments et 10 œufs pour 10 fioles. La collecte est discontinue. Garde une marge sur la péremption et sur la capacité du hub.');

@@ -63,10 +63,10 @@ function production(i,m){
  ${oilPanel(i)}${workshops(m)}
  <div class="double">${panel('Consommation interne',m.needs)}${panel('Production des ateliers',m.supplies)}</div>
  <p class="fine">Flux cumulés entre ateliers, nets des retours d’une même recette. Ces quantités incluent les transformations intermédiaires. Ne les ajoute pas aux arrivages.</p>
- <div class="inline"><button class="secondary" onclick="calculator()">${ico('calc')} Calculateur des 659 recettes</button><button class="secondary" onclick="audit()">Méthode et contrôles</button></div>`
+ <div class="inline"><button class="secondary" onclick="calculator()">${ico('calc')} Calculateur des ${Object.keys(db).length} recettes</button><button class="secondary" onclick="audit()">Méthode et contrôles</button></div>`
 }
 function calculator(key='',index=-1){
- popup('Calculateur · 659 recettes',`<label class="field">Rechercher une recette<input id="query" placeholder="Nom français, anglais ou identifiant" oninput="findRecipe()"></label><select aria-label="Recette" id="recipe" onchange="initRecipe()"></select><div id="recipeBody"></div>`);
+ popup('Calculateur · '+Object.keys(db).length+' recettes',`<label class="field">Rechercher une recette<input id="query" placeholder="Nom français, anglais ou identifiant" oninput="findRecipe()"></label><select aria-label="Recette" id="recipe" onchange="initRecipe()"></select><div id="recipeBody"></div>`);
  $('modal').className='wide';findRecipe(key,index)
 }
 function findRecipe(key='',index=-1){

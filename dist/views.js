@@ -56,7 +56,7 @@ const context={
  21:'Le minerai d’holmium représente en moyenne 1 % des débris. Le débit fluctue, même quand les recycleurs fonctionnent à plein régime.',
  28:'La fraîcheur à destination influe sur la recherche. À 85 % de fraîcheur, il faut environ 17,65 % de production supplémentaire pour compenser la perte.',
  38:'Organise les défenses et les recherches de la traversée maintenant. Le jalon 46 dimensionne ensuite une série supplémentaire de tourelles.',
- 48:'Dans la version 2.0.77, la recherche de la science au prométhium donne accès à la frontière. Il faut donc effectuer cette recherche avant la victoire. Fabriquer les fioles reste facultatif.',
+ 48:'Lance la recherche de la limite du système pendant les essais en vol. À vitesse 1, elle occupe un laboratoire pendant 16 h 40, soit 50 minutes avec vingt laboratoires.',
  49:'La victoire termine le parcours principal. Les 65 jalons suivants prolongent la partie jusqu’à 14 400 fioles par minute et par couleur.'
 };
 function deviation(i,u){
@@ -76,7 +76,7 @@ function journey(i,m){
  const s=m.s,items=tasks(i),v=Object.keys(s[3]);
  const output=Object.fromEntries(Object.entries(s[3]));
  const generic=i>=51?'Compare ton installation au nouveau palier. Les chiffres remplacent le palier précédent. Additionne seulement les lignes qui tournent en même temps.':'Les arrivages couvrent le test de cet atelier. Ajoute les prélèvements des lignes qui continuent de fonctionner et réserve 15 % de marge sur les transports et la puissance.';
- return hero(i,m)+(i<2?nauvisEntry(i):'')+(i>=51?`<section class="card toolbar"><h2>Profil de production</h2>${profile()}<small>Mesures séparées</small></section>`:'')+studyPanel(i)+buildNote(i,m)+`<div class="dash">
+ return hero(i,m)+(i<2?nauvisEntry(i):'')+(i>=51?`<section class="card toolbar"><h2>Profil de production</h2>${profile()}<small>Mesures séparées</small></section>`:'')+newsPanel(i)+studyPanel(i)+buildNote(i,m)+`<div class="dash">
  <div class="stack"><section class="card tasks"><div class="cap">${ico('list',23)}<h2>Validation du jalon</h2><span class="pill" id="checks">${progress(i)} / ${required(i)}</span></div>
  ${items.map((t,j)=>`<button class="task ${check(i,j)?'checked':''}" role="checkbox" aria-checked="${check(i,j)}" onclick="tick(${j})"><span class="box">${check(i,j)?ico('check',16):''}</span>${pic(taskIcon(t,m,j))}<strong>${t}</strong></button>`).join('')}
  <div class="checkstatus"><span id="badge">${finished(i)?'Validé':'En cours'}</span><small>${state.auto?'Passage automatique après les technologies, les objectifs et les mesures':'Passage manuel'}</small></div>
@@ -90,6 +90,26 @@ function journey(i,m){
  ${panel('Ressources à fournir',s[7])}${inventory(m)}</div></div>
  <section class="tip">${ico('bulb',23)}<div><strong>Conseil de construction</strong><p>${context[i+1]||generic}</p></div></section>
  <div class="inline"><button class="secondary" onclick="auditBench()">${ico('plan',18)} Résultats des essais</button><button class="secondary" onclick="audit()">${ico('book',18)} Vérifications et sources</button><button class="secondary" onclick="calculator()">${ico('calc',18)} Calculateur</button></div>`;
+}
+// Changements de la 2.1 qui touchent directement un jalon.
+const news21={
+ 15:'Une fusée peut transporter plusieurs objets différents. Les petites demandes d’une plateforme sont regroupées et la soute est limitée par le poids seul.',
+ 16:'La plateforme peut demander un objet depuis n’importe quelle planète ou depuis une autre plateforme. Le réseau de circuits peut aussi régler ces demandes.',
+ 17:'Le broyage simple rend un fragment dans 30 % des cas, contre 20 % en 2.0. Il faut 12,5 % de fragments en moins pour la même production.',
+ 18:'Ton personnage peut rejoindre une plateforme seulement après la recherche d’une première planète. Fulgora suffit.',
+ 19:'La traînée dépend du poids de la plateforme et plus de sa largeur. Les astéroïdes subissent des dégâts à l’impact et ne ralentissent plus. Refais tes essais avec un vaisseau dessiné en 2.0.',
+ 20:'Laisse l’origine d’une demande vide pour accepter toutes les planètes. C’est pratique pour les munitions et le carburant.',
+ 21:'Le recycleur a son propre mod officiel, à garder actif. Qualité est devenue facultative. Le béton se recycle dix fois plus vite.',
+ 35:'La neutralisation de l’acide utilise dix fois moins de fluide par cycle, avec un cycle dix fois plus court. Le débit et le rendement restent identiques.',
+ 46:'La tourelle lance-roquettes passe de 400 à 1 500 points de vie, et le noyau de plateforme de 1 000 à 5 000.',
+ 48:'La limite du système a sa propre recherche. Capturer un nid ou étudier le prométhium ne conditionne plus la victoire.',
+ 51:'La recherche du prométhium coûte 1 000 cycles, contre 2 000 en 2.0.',
+ 52:'La baie de déchargement se colle à l’aire de réception ou à une soute déjà reliée, dans un rayon de 59 cases. Des bras y vident tout le stock, ce qui aide à absorber un gros trafic de fusées.',
+ 106:'Pour charger quatre objets par pile sur les tapis, Capacité des convoyeurs 2 exige maintenant Bonus de capacité des bras 7.'
+};
+function newsPanel(i){
+ const text=news21[i+1];
+ return text?`<section class="card news21"><div class="cap">${ico('info',22)}<h2>Nouveau en 2.1</h2></div><p>${text}</p></section>`:'';
 }
 function taskIcon(t,m,j){
  const match=[[ /reprise/i,'transport-belt'],[/sans ennemis/i,'radar'],[/thermiques|foreuses thermiques/i,'burner-mining-drill'],[/chaudière/i,'steam-engine'],[/électriques|extraction/i,'electric-mining-drill'],[/charbon/i,'coal'],[/silo/i,'rocket-silo'],[/fusée|lancement/i,'rocket-part'],[/laboratoires|labos/i,'lab'],[/nutriment/i,'nutrients'],[/cuivre/i,'copper-plate'],[/tourelle/i,'gun-turret'],[/acier/i,'steel-plate'],[/œuf/i,'pentapod-egg'],[/foudre/i,'lightning-rod'],[/convoyeur|tapis/i,'transport-belt'],[/chauffage/i,'heating-tower'],[/vaisseau|voyage/i,'space-platform-hub']];

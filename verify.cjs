@@ -37,7 +37,7 @@ async function verify(){
  assert.equal(lineById('chemical').n,17);
  assert.equal(lineById('chemical').twenty,1260);
  console.log('Verified 39 import strings against the book, construction costs, 90 referenced plans and transport capacities.');
- assert.equal(Object.keys(techBook).length,109);
+ assert.equal(Object.keys(techBook).length,110);
  assert.deepEqual(studySteps(0),['steam-power','electronics','automation-science-pack','electric-mining-drill']);
  assert.equal(studyTime(studyBudget(studySteps(0)).seconds),'4 min 10 s');
  assert.equal(studyBudget(studySteps(0)).packs['automation-science-pack'],25);
@@ -72,10 +72,10 @@ async function verify(){
    plan.later.forEach(unlock);
    assert(plan.direct.length&&studyClosure(plan.direct).every(k=>seen.has(k)));
   }
-  assert.equal(seen.size,profile?109:104);
+  assert.equal(seen.size,profile?110:105);
  }
  console.log('All 114 technology routes, science pack availability, and unlocks checked in both profiles.');
- assert.equal(Object.keys(db).length,659);assert.equal(Object.keys(books).length,31);
+ assert.equal(Object.keys(db).length,661);assert.equal(Object.keys(books).length,31);
  let n=0,checks=0,prints=0;
  for(let l of [false,true]){
   state.legend=l;
@@ -148,6 +148,22 @@ async function verify(){
   assert(alt[7]['crude-oil']<s[7]['crude-oil']);variants++;
  }
  console.log(variants,'oil variants balanced');
+ // Règles propres à la 2.1.
+ assert.equal(db['metallic-asteroid-crushing'][3]['metallic-asteroid-chunk'],.3);
+ assert(db['iron-ore-melting']&&!db['molten-iron']);
+ assert(studyOwner[edgeTech]===47&&studyOwner.captivity===49&&studyOwner['promethium-science-pack']===50);
+ assert(!studyClosure([edgeTech]).includes('captivity'));
+ for(const i of Object.keys(news21))assert(core[i-1]&&newsPanel(i-1).includes('2.1'));
+ // Un journal de la 2.0 qui avait débloqué la limite par le prométhium garde sa victoire.
+ const from20=empty();from20.research={'promethium-science-pack':true};
+ assert.equal(migrateStudies(from20).research[edgeTech],'legacy');
+ assert(!migrateStudies(empty()).research[edgeTech]);
+ // Aquilo : 100 kW de chauffage par usine cryogénique.
+ state=empty();state.i=42;
+ const m43=inspect();
+ assert(siteSpecific(42,m43).includes(fmt(total(Object.entries(m43.inventory).map(([k,n])=>n*mach[k].heating/1000)))));
+ assert.equal(mach['cryogenic-plant'].heating,100);
+ console.log('Factorio 2.1 rules, 2.0 journals and Aquilo heating checked.');
  state=empty();choose(0,0);
  for(let i=0;i<114;i++){
   assert.equal(state.i,i);const s=getStage(i);

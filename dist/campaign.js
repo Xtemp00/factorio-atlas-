@@ -65,16 +65,16 @@ const instructions={
  21:'Couvre les ateliers de paratonnerres et pose les accumulateurs avant le tri. Récupère le premier minerai d’holmium pour amorcer la recherche. Évacue toutes les sorties, y compris le béton, et observe deux nuits.',
  24:'Livre 1 000 fioles à Nauvis et conserve la pierre pour la solution. Sature puis redémarre la ligne de tri. Recherche le remblai et la découverte de Gléba.',
  27:'Récupère un nouvel œuf sur un radeau pour amorcer la boucle. Renvoie le premier œuf à la machine avant toute autre sortie. Conserve une solution de redémarrage même sans ennemis.',
- 29:'Livre ou fabrique le carbone, puis réserve 600 fibres pour le spatial. Garde assez de bioflux local pour les nutriments. Organise aussi la livraison de bioflux sur Nauvis pour les nids captifs.',
+ 29:'Livre ou fabrique le carbone, puis réserve 600 fibres pour le spatial. Garde assez de bioflux local pour les nutriments. Prépare aussi la liaison de bioflux vers Nauvis, utile aux nids captifs après la victoire.',
  33:'Remplace les six tests isolés par un essai simultané, avec des sorties libres. Ajoute séparément les besoins de l’atelier et des départs. Débloque Vulcanus et teste le retour automatique du cargo.',
  38:'Organise les composants pour dix départs en dix minutes, par tranches de 50 pièces, puis mesure les départs réels. Emporte des tours de chauffage débloquées sur Gléba et vérifie les stocks de missiles. Équipe le vaisseau de tourelles lance-missiles avant la traversée.',
  43:'Recycle le fluide chaud et exporte 1 000 fioles. Vérifie le redémarrage après arrêt du cargo. Livre aux laboratoires les premières fioles pour débloquer les processeurs quantiques.',
  45:'Vérifie que la recherche du canon électromagnétique est terminée. Construis quatre tourelles en vingt minutes puis complète selon le plan. Vérifie le recouvrement des arcs de tir avant le vol.',
  46:'Importe la fibre de Gléba. Affecte dix tourelles supplémentaires au vaisseau de fin de partie et complète sa couverture. Conserve les défenses de la route d’Aquilo.',
- 48:'Effectue deux voyages intérieurs et un trajet vers Aquilo. Relève les minima des réservoirs et munitions puis augmente la cadence si nécessaire. Vérifie la livraison du bioflux à ton nid captif sur Nauvis et les réserves de carburant du vaisseau. Vérifie que la limite du système est disponible comme destination après la recherche du prométhium.',
+ 48:'Effectue deux voyages intérieurs et un trajet vers Aquilo. Relève les minima des réservoirs et munitions puis augmente la cadence si nécessaire. Vérifie les réserves de carburant et de munitions du vaisseau. Vérifie que la limite du système est disponible comme destination après sa recherche.',
  49:'Équipe le vaisseau contre les énormes astéroïdes. Embarque le personnage et pars d’Aquilo vers la limite du système. Confirme l’écran de victoire avant de valider le jalon.',
- 50:'Étends la capture des nids sur Nauvis et importe du bioflux régulièrement. Réserve séparément les œufs et les fusées de capture. Construis dix biolaboratoires.',
- 51:'Après la victoire, engage la route vers la planète brisée et collecte du prométhium. Fabrique les fioles en orbite avec des œufs frais et des processeurs quantiques. Vérifie le retour du vaisseau.'
+ 50:'Capture tes premiers nids sur Nauvis avec les fusées de capture et importe du bioflux régulièrement. Réserve séparément les œufs et les fusées de capture. Construis dix biolaboratoires.',
+ 51:'Après la victoire, recherche le prométhium, puis engage la route vers la planète brisée et collecte des fragments. Fabrique les fioles en orbite avec des œufs frais et des processeurs quantiques. Vérifie le retour du vaisseau.'
 };
 function tasks(i){
  const s=getStage(i),tip=instructions[i+1]||s[4];

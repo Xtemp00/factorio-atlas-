@@ -170,7 +170,7 @@ const fieldNotes={
  47:'Sépare les chargeurs, missiles et munitions électromagnétiques. Dimensionne chaque réserve sur le trajet le plus défavorable, avec une marge de retour.',
  48:'Note le minimum atteint par chaque réservoir et chaque stock de munitions pendant les vols. Termine les recherches de destination avant le départ vers la limite.',
  49:'Embarque le personnage. Au-delà d’Aquilo, le canon électromagnétique traite les énormes astéroïdes, les missiles les gros et les tourelles à balles les fragments plus petits. La mesure de chargeurs seule ne valide pas la traversée.',
- 50:'Réserve 30 unités d’uranium 235, 100 œufs et 20 fusées de capture pour les 10 laboratoires. Synchronise la livraison des œufs avec le montage.',
+ 50:'Capture un nid avant de lancer la recherche. Réserve 30 unités d’uranium 235, 100 œufs et 20 fusées de capture pour les 10 laboratoires. Synchronise la livraison des œufs avec le montage.',
  51:'Prépare les processeurs sur Aquilo et les œufs frais sur Nauvis. Fabrique les fioles en vol une fois le prométhium collecté. La récolte varie selon le trajet.',
  52:'Conserve les six sorties séparées. La cible vaut pour chacune des couleurs. Le débit du nouveau palier remplace le précédent. Ajoute les flux du fret et de l’atelier qui tournent en parallèle.',
  53:'Sur la plateforme, réserve la production scientifique avant les consommations de bord. Maintiens un retour prioritaire des fragments et une évacuation des surplus.',
@@ -185,7 +185,7 @@ const fieldNotes={
 function siteSpecific(i,m){
  const z=m.s[1],lines=[];
  if(z==='A'){
-  const mw=total(Object.entries(m.inventory).map(([k,n])=>n*(k==='cryogenic-plant' ? .6 : .1)));
+  const mw=total(Object.entries(m.inventory).map(([k,n])=>n*(mach[k]?.heating||0)/1000));
   lines.push(`<b>Chauffage des machines · ${fmt(mw)} MW thermiques</b> au minimum, soit ${up(mw/40)} tour(s) de 40 MW pour ces seuls bâtiments. Ajoute convoyeurs, bras et conduites à chauffer. Contrôle les extrémités du réseau au-dessus de 30 °C.`)
  }
  if(z==='F'&&m.s[7].scrap){
@@ -253,7 +253,7 @@ function refreshFlows(){
  $('flowAnswer').innerHTML=`<p class="fine">Capacité par tapis · ${fmt(speed*stack)} objets/s, soit ${fmt(speed*stack/2)} par voie.</p>${alerts.map(msg=>'<p class="warnBench">'+msg+'</p>').join('')}${rows.length?table(['Ressource','Débit /s','Avec marge /s','Voies','Tapis ou pompes'],rows):'<p>Aucun flux transportable dans cette sélection.</p>'}`;
 }
 function auditBench(){
- popup('Essais et limites',`<p>Les 39 plans ont été importés dans Factorio 2.0.77 avec Space Age, Qualité et Rails surélevés. Un scénario de test a reconstruit les entités à partir des plans importés, en contrôlant leur placement.</p>
+ popup('Essais et limites',`<p>Les 39 plans ont été importés dans Factorio 2.0.77 avec Space Age, Qualité et Rails surélevés. Leurs recettes et leurs machines sont identiques en 2.1.28, mais les débits n’ont pas été mesurés à nouveau. Un scénario de test a reconstruit les entités à partir des plans importés, en contrôlant leur placement.</p>
  <h3>Protocole</h3><p>Les machines sont de qualité normale, sans module, diffuseur ni bonus de recherche. Les recettes sont activées pour le test. Les entrées sont alimentées en continu, l’électricité est fournie et le bout du tapis de sortie est vidé. La chaudière dispose d’eau et d’une réserve de charbon. Les mesures commencent après 3 minutes de mise en route et couvrent 5 puis 20 minutes à partir du même instant.</p>
  <p>Les cycles entiers et la synchronisation des bras expliquent qu’une fenêtre courte puisse légèrement dépasser ou manquer la cible. La vapeur est mesurée sous charge, en MW. La science spatiale a été testée sur le banc avec sa recette activée. En partie normale, place-la en orbite.</p>
  <h3>Trois types de plans</h3>
@@ -269,7 +269,7 @@ function auditBench(){
  $('modal').className='wide flowModal'
 }
 function auditSources(){
- return `<h3>Recoupements externes</h3><p>L’atlas vise Space Age 2.0.77. Lorsque le wiki mentionne la version 2.1, les données 2.0.77 du moteur priment. Les plans externes ont été choisis comme exemples de montage.</p>
+ return `<h3>Recoupements externes</h3><p>L’atlas vise Space Age 2.1.28. Les données publiées par Wube priment sur le wiki et les calculateurs. Les plans externes ont été choisis comme exemples de montage.</p>
  ${[
  ['https://kirkmcdonald.github.io/calc.html','Calculateur de Kirk McDonald · comparaison des recettes'],
  ['https://kirkmcdonald.github.io/data/space-age-2.0.55.json','Catalogue indépendant utilisé pour le contrôle croisé · 2.0.55'],

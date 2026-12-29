@@ -255,7 +255,7 @@ $('book').onclick=()=>{
  link.href=url;link.download='Nauvis-plan-2D.txt';document.body.append(link);link.click();link.remove();
  toast('Classeur de six plans · Importe tout le texte du fichier dans Factorio.')
 };
-$('help').onclick=()=>pop('Poser les six plans',`<p><b>1. Carte de départ.</b> Utilise la sauvegarde Nauvis 14400056 de l’Atlas. Les gisements peuvent changer si tu gardes la graine mais modifies les réglages. Explore la rive et les minerais au sud.</p>
+$('help').onclick=()=>pop('Poser les six plans',`<p><b>1. Carte de départ.</b> Charge la sauvegarde Nauvis 14400056 de l’Atlas. Ne recrée pas la carte avec la graine. Depuis la 2.1, le jeu place autrement les gisements de départ et le plan tomberait à côté. Explore la rive et les minerais au sud.</p>
 <p><b>2. Importation.</b> Copie un plan ou tout le contenu du fichier du classeur. Choisis « Importer une chaîne » dans la barre de raccourcis de Factorio. Sans robots, les fantômes servent de modèles à construire à la main.</p>
 <p><b>3. Calage.</b> Garde le nord en haut et la grille absolue de 256 × 256 cases. Pointe près de l’origine (0, 0), sans rotation ni miroir. Avant de poser, vérifie que la pompe est au sud du lac en (11, −40) et que la première chaudière occupe les cases (19, −38) à (21, −37).</p>
 <p><b>4. Extension.</b> Chaque plan reprend les phases précédentes. Superpose-le sur la même grille et vérifie que la pompe et la chaudière se recouvrent. Si elles sont décalées, annule la pose. Dégage les arbres et rochers indiqués avant de prolonger les lignes. Les coffres sont vides à la pose.</p>
