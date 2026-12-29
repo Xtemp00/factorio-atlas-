@@ -47,7 +47,7 @@ const scene=z=>({O:'Orbite',P:'Orbite',G:'Gleba'}[z]||worlds[z]);
 const tag='factorio-atlas77-campagne';
 const empty=()=>({version:77,crack:false,i:0,legend:false,sec:false,auto:true,seed:'',notes:{},measures:{},checks:{},research:{},freight:[14400,240,20000,15,180]});
 const num=t=>String(t).trim()===''?NaN:Number(String(t).replace(',','.'));
-const validData=a=>a&&a.version===77&&validStudies(a.research)&&Number.isInteger(a.i)&&!!core[a.i]&&['legend','sec','auto'].every(k=>typeof a[k]==='boolean')&&typeof a.seed==='string'&&['notes','measures','checks'].every(k=>a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k])&&Object.entries(a[k]).every(([id,val])=>/^\d+(-\d+){0,2}$/.test(id)&&typeof val===(k==='checks'?'boolean':'string')))&&Array.isArray(a.freight)&&a.freight.length===5&&a.freight.every(x=>typeof x==='number'&&Number.isFinite(x));
+const validData=a=>a&&a.version===77&&(a.expert===undefined||typeof a.expert==='boolean')&&validStudies(a.research)&&Number.isInteger(a.i)&&!!core[a.i]&&['legend','sec','auto'].every(k=>typeof a[k]==='boolean')&&typeof a.seed==='string'&&['notes','measures','checks'].every(k=>a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k])&&Object.entries(a[k]).every(([id,val])=>/^\d+(-\d+){0,2}$/.test(id)&&typeof val===(k==='checks'?'boolean':'string')))&&Array.isArray(a.freight)&&a.freight.length===5&&a.freight.every(x=>typeof x==='number'&&Number.isFinite(x));
 let state=empty(),local=true,tab=0,expanded,undo,noticeTimer;
 const isLegend=(i=state.i)=>state.legend&&i>=51;
 const originStage=(i,l)=>l&&i>=51?legendary[i-51]:core[i];
@@ -90,7 +90,9 @@ function tasks(i){
  return steps;
 }
 const victory=49; // Dernier jalon du parcours principal.
-const finished=i=>measured(i)&&studySteps(i).every(studied)&&tasks(i).every((_,j)=>check(i,j));
+// Une partie avancée tient les 50 premiers jalons pour acquis, sans cocher à la place du joueur.
+const expertFrom=50,expertDone=i=>state.expert===true&&i<expertFrom;
+const finished=i=>expertDone(i)||measured(i)&&studySteps(i).every(studied)&&tasks(i).every((_,j)=>check(i,j));
 const progress=i=>studySteps(i).filter(studied).length+tasks(i).filter((_,j)=>check(i,j)).length+Object.keys(getStage(i)[3]).filter((_,u)=>atGoal(i,u)).length;
 const required=i=>studySteps(i).length+tasks(i).length+Object.keys(getStage(i)[3]).length;
 function persist(){try{localStorage.setItem(tag,JSON.stringify(state));local=true}catch{local=false;if($('saved'))$('saved').textContent='Export nécessaire'}}
@@ -113,6 +115,7 @@ function choose(i,t=tab){
  const sel=document.querySelector('.step.active');if(sel&&sel.offsetParent&&innerWidth>1060)sel.scrollIntoView({block:'nearest'});
 }
 function changeLegend(yes){state.legend=yes;undo=null;if($('modal').open)settings();$('toast').className='';persist();render()}
+function setExpert(yes){state.expert=yes;undo=null;if(yes&&state.i<expertFrom)state.i=expertFrom;choose(state.i,yes?3:tab)}
 function toggleUnit(){state.sec=!state.sec;persist();render()}
 function tick(j){
  const i=state.i,k=prefix(i)+j;
@@ -120,7 +123,7 @@ function tick(j){
  persist();if(!advance({i,k,field:'checks',prev:!state.checks[k]})){render();document.querySelectorAll('.task')[j]?.focus({preventScroll:true})}
 }
 function advance(change){
- if(!finished(state.i))return false;
+ if(expertDone(state.i)||!finished(state.i))return false;
  const next=core.findIndex((_,j)=>j>state.i&&!finished(j)),left=core.findIndex((_,j)=>!finished(j));
  undo=change;
  if(left<0){render();popup('114 jalons validés','<p>Tu as atteint le dernier palier de 14 400 fioles par minute. Conserve tes mesures et tes notes pour la suite.</p><button class="primary" onclick="download()">Exporter le journal</button>');return true}

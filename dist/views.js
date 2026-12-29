@@ -11,9 +11,10 @@ function nav(){
 function fold(i){expanded=expanded===i?-1:i;side();const el=$('chap'+i);if(el && el.getBoundingClientRect().top<$('side').getBoundingClientRect().top)el.scrollIntoView({block:'nearest'})}
 function side(){
  const i=state.i,won=core.slice(0,victory).filter((_,k)=>finished(k)).length,extra=core.slice(victory).filter((_,k)=>finished(victory+k)).length;
- const percent=Math.floor(won*100/victory);
- $('side').innerHTML=`<div class="summary"><div class="row"><strong>Vers la victoire</strong><b>${percent} %</b><button class="mobile icon" onclick="drawer(false)" aria-label="Fermer">${ico('close')}</button></div>
- <div class="progress"><div style="width:${100*won/victory}%"></div></div><div class="muted">${won} / ${victory} jalons · ${extra} / ${114-victory} facultatifs</div></div>
+ const late=core.length-expertFrom,lateDone=core.slice(expertFrom).filter((_,k)=>finished(expertFrom+k)).length;
+ const percent=state.expert?Math.floor(lateDone*100/late):Math.floor(won*100/victory);
+ $('side').innerHTML=`<div class="summary"><div class="row"><strong>${state.expert?'Partie avancée':'Vers la victoire'}</strong><b>${percent} %</b><button class="mobile icon" onclick="drawer(false)" aria-label="Fermer">${ico('close')}</button></div>
+ <div class="progress"><div style="width:${percent}%"></div></div><div class="muted">${state.expert?lateDone+' / '+late+' jalons depuis le prométhium':won+' / '+victory+' jalons · '+extra+' / '+(114-victory)+' facultatifs'}</div></div>
  <div class="journey"><button class="navGuide" onclick="startGuide()">${ico('book',18)} Préparer la partie</button><a class="navGuide nauvisJump" href="nauvis.html">${ico('plan',18)} Plan 2D de Nauvis</a>
  ${chapterNames.map((name,c)=>{
  const ids=chapterIds(c);return `${c===12?'<div class="milestone">Mégabase · 7 paliers</div>':''}<section class="world ${chapter(i)===c?'here':''}">

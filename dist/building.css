@@ -90,4 +90,12 @@
 /* Changements de la 2.1 affichés sur les jalons concernés. */
 .news21{border-left:3px solid #6cb9ab}
 .news21 p{margin:0;padding:15px 22px 18px;line-height:1.5}
-#freeTier td:last-child{white-space:nowrap}
+
+/* Calculateur de mégabase */
+.megaCalc .fields{margin-top:16px}
+.megaLevels{margin:4px 0 14px}.megaLevels summary{cursor:pointer;color:#f5ac60;font-weight:600;padding:8px 0}
+.megaList details{border-top:1px solid #2c3037}.megaList summary{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:14px 22px;cursor:pointer;list-style:none}
+.megaList summary::-webkit-details-marker{display:none}.megaList summary span{margin-left:auto;color:#aeb5bd;font-size:15px}
+.megaBody{padding:0 0 14px}.megaBody p{padding:0 22px;margin:0 0 12px;line-height:1.55}
+.megaCalc .stats{padding:6px 22px 18px}
+.megaList summary{flex-wrap:nowrap}.megaList summary span{text-align:right}.megaList summary svg{flex:none}

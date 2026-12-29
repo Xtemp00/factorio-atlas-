@@ -35,6 +35,10 @@ Dans Factorio, copie tout le contenu du fichier texte choisi et utilise **Import
 
 > **Factorio 2.1 a changé le placement des gisements de départ.** La graine 14400056 ne redonne plus la carte du plan. Charge la sauvegarde fournie au lieu de créer une nouvelle partie.
 
+## Partie avancée et mégabase
+
+Dans **Préparer la partie**, le bouton **Partie avancée** commence au prométhium. Le calculateur de l’onglet Mégabase accepte une cadence libre, la qualité des machines, les modules P3, les diffuseurs et tes niveaux de recherche de productivité.
+
 ## Vérifier le projet
 
 Utilise Node.js 22 ou 24 et Python 3.10 ou plus récent. Les trois commandes emploient uniquement les bibliothèques standard.

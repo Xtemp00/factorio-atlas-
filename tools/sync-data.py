@@ -64,8 +64,10 @@ class Game:
             n = average(p)
             if n:
                 outputs[p['name']] = tidy(round(outputs.get(p['name'], 0) + n, 9))
-            if p.get('ignored_by_productivity'):
-                catalyst[p['name']] = p['ignored_by_productivity']
+            # Sans valeur propre, la part exclue du bonus reprend celle des statistiques.
+            skip = p.get('ignored_by_productivity', p.get('ignored_by_stats', 0))
+            if skip and r.get('allow_productivity'):
+                catalyst[p['name']] = tidy(min(skip, n))
         kinds = set(r.get('categories') or [r.get('category', 'crafting')])
         made_in = sorted(m for m, e in self.machines.items() if kinds & set(e['crafting_categories']))
         return dict(seconds=r.get('energy_required', .5), inputs=inputs, outputs=outputs,

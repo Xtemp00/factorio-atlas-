@@ -1,7 +1,7 @@
 // Une technologie possède un seul jalon de validation dans chaque parcours.
 const studyPlan=(i,l=isLegend(i))=>l&&i>=51?qualityTech[i-51]:routeTech[i];
 const studySteps=(i,l=isLegend(i))=>{const p=studyPlan(i,l);return [...p.first,...p.later]};
-const studied=id=>state.research[id]===true||state.research[id]==='legacy';
+const studied=id=>state.research[id]===true||state.research[id]==='legacy'||(state.expert===true&&studyOwner[id]<expertFrom);
 const studyOwner=Object.fromEntries(core.flatMap((_,i)=>studySteps(i,true).map(k=>[k,i])));
 function studyClosure(keys){
  const seen=new Set();

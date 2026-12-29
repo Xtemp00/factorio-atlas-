@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm');
-const files=['dataset','tech-data','campaign','factory','blueprints','tools','trends','research','ateliers','references','building','views'];
+const files=['dataset','tech-data','campaign','factory','blueprints','tools','trends','research','ateliers','references','building','megabase','views'];
 process.chdir(__dirname+'/dist');
 const main=files.map(n=>fs.readFileSync(n+'.js','utf8')).join('\n');
 const elements={};const localStorage={getItem:k=>localStorage[k],setItem:(k,v)=>localStorage[k]=v};
@@ -159,11 +159,36 @@ async function verify(){
  assert.equal(migrateStudies(from20).research[edgeTech],'legacy');
  assert(!migrateStudies(empty()).research[edgeTech]);
  // Aquilo : 100 kW de chauffage par usine cryogénique.
- // La cadence libre retrouve les paliers fixes.
- for(const legend of [false,true]){
-  state=empty();state.legend=legend;
-  customTier(14400).forEach((r,j)=>{const m=inspect(105+j);assert.equal(r.count,m.total);assert(Math.abs(r.power-m.power)<=1e-6*m.power,r.name+" "+r.power+" "+m.power)});
+ // Calculateur de mégabase : sans module, il retrouve les fiches. Avec le reste, chaque bilan tient.
+ const plain={...megaDefault(),...megaPresets.standard[1]};
+ for(const [t,q] of levels.entries())for(let j=0;j<9;j++){
+  const r=megaStage(j,{...plain,rate:q},false),ref=core[51+9*t+j];
+  for(const [k,n] of Object.entries(ref[7]))assert(Math.abs((r.need[k]||0)-n)<=1e-6*n,ref[2]+' '+k+' '+r.need[k]+' '+n);
+  for(const [key,,x] of ref[6])assert(Math.abs((r.rows.find(z=>z.key===key)?.x||0)-x)<=1e-6*x,ref[2]+' '+key);
  }
+ const maxed={...megaDefault(),beacons:12,levels:Object.fromEntries(Object.keys(megaResearch).map(k=>[k,30]))};
+ for(const cfg of [plain,megaDefault(),{...megaDefault(),beacons:8},maxed])for(let j=0;j<9;j++){
+  const r=megaStage(j,cfg);assert(r&&r.count>0);
+  for(const z of r.rows)assert(z.prod<=3+1e-9||z.m.endsWith('mining-drill'));
+  for(const n of [...Object.values(r.need),...Object.values(r.surplus)])assert(Number.isFinite(n)&&n>=-1e-7,JSON.stringify([cfg,r.name,r.need,r.surplus]));
+  const bal={};
+  for(const z of r.rows){if(z.m.endsWith('mining-drill'))continue;
+   const [,t,a,b,,,skip]=db[z.key],c=z.x*z.speed/t;
+   for(const [k,n] of Object.entries(b))bal[k]=(bal[k]||0)+c*(n+(n-(skip[k]||0))*z.prod);
+   for(const [k,n] of Object.entries(a))bal[k]=(bal[k]||0)-c*n;
+   if(z.m==='biochamber')bal.nutrients-=.25*z.x*megaMachine(z.m,z.key,cfg).use;
+  }
+  for(const k in bal)assert(Math.abs(bal[k]-((core[51+j][3][k]||0)*cfg.rate/120+(r.surplus[k]||0)-(r.need[k]||0)))<1e-5*Math.max(1,Math.abs(r.need[k]||0)),k+' '+bal[k]);
+ }
+ // Assembleur 3 légendaire, 4 P3 et 8 diffuseurs légendaires : 3,125 × (1 − 0,6 + 8 × 0,3535 × 2,5 × 2,5).
+ const am3=megaMachine('assembling-machine-3','processing-unit',{...megaDefault(),beacons:8});
+ nearly(am3.speed,3.125*(.4+8*.3535*2.5*2.5));nearly(am3.prod,1);
+ assert.equal(megaMachine('cryogenic-plant','cryogenic-science-pack',megaDefault()).p,8);
+ nearly(realResearch({...megaDefault(),rate:950}),950/.475*2);
+ assert(!/undefined|NaN|Infinity/.test(mega(51)));
+ state=empty();state.expert=true;
+ assert(finished(0)&&finished(49)&&!finished(50)&&studied('captivity')&&!studied('promethium-science-pack')&&validData(state));
+ state=empty();
  for(const k of Object.keys(db)){assert(names(k));assert(!/undefined/.test(names(k)))}
  for(const s of core)for(const r of s[6])assert(fr[r[0]]||r[0].endsWith('-recycling')||['Bioflux','Yumako','Grenade','Lithium'].includes(names(r[0])),r[0]);
  assert(fs.existsSync('Nauvis-14400056.zip'));
