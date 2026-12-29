@@ -99,3 +99,14 @@
 .megaBody{padding:0 0 14px}.megaBody p{padding:0 22px;margin:0 0 12px;line-height:1.55}
 .megaCalc .stats{padding:6px 22px 18px}
 .megaList summary{flex-wrap:nowrap}.megaList summary span{text-align:right}.megaList summary svg{flex:none}
+
+/* Guide légendaire */
+.legendNext{margin:0 22px 20px;padding:16px 18px;border:1px solid #6b4a22;border-radius:9px;background:#2a2119}
+.legendNext small,.legendNext strong{display:block}.legendNext small{color:#f5ac60;margin-bottom:4px}.legendNext strong{font-size:18px}.legendNext p{margin:6px 0 14px;line-height:1.5}
+.tuto{scroll-margin-top:120px}.tuto summary strong{flex:1}.tutoBody{padding:0 22px 18px}
+.tutoBody ol{margin:12px 0;padding-left:22px;line-height:1.55}.tutoBody li{margin:0 0 8px}
+.tutoRate{margin:0 0 10px;padding:12px 14px;border-radius:8px;background:#14171b;line-height:1.5}.tutoRate b{display:block;color:#f5ac60}.tutoRate span{color:#c3c9d0;font-size:15px}
+.tutoBody .tutoTrap{padding:12px 14px;border-left:3px solid #6cb9ab;background:#1b2325;margin:0;line-height:1.5}.tutoTrap b{color:#8fd3c6}
+#legendGuide{margin:20px 0}#shopping{margin:16px 0 12px}
+#head nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}#head nav::-webkit-scrollbar{display:none}#head nav button{flex:none;white-space:nowrap}
+@media(max-width:720px){#head nav{justify-content:flex-start;gap:22px}}

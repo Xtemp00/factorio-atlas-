@@ -39,6 +39,8 @@ Dans Factorio, copie tout le contenu du fichier texte choisi et utilise **Import
 
 Dans **Préparer la partie**, le bouton **Partie avancée** commence au prométhium. Le calculateur de l’onglet Mégabase accepte une cadence libre, la qualité des machines, les modules P3, les diffuseurs et tes niveaux de recherche de productivité.
 
+L’onglet **Légendaire** rassemble des tutos pas à pas, les rendements des boucles de recyclage selon tes modules et une liste de courses par machine.
+
 ## Vérifier le projet
 
 Utilise Node.js 22 ou 24 et Python 3.10 ou plus récent. Les trois commandes emploient uniquement les bibliothèques standard.

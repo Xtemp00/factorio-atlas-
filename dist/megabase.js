@@ -7,22 +7,29 @@ const beaconProfile=[1,.7071,.5773,.5,.4472,.4082,.3779,.3535,.3333,.3162,.3015,
 const crushing=['metallic','carbonic','oxide'].map(k=>k+'-asteroid-crushing');
 const megaResearch={
  mining:['Extraction',[]],scrap:['Tri des débris',['scrap-recycling']],asteroid:['Broyage d’astéroïdes',crushing],
- steel:['Acier',['steel-plate']],plastic:['Plastique',['plastic-bar']],lds:['Structures légères',['low-density-structure']],
+ steel:['Acier',['steel-plate','casting-steel']],plastic:['Plastique',['plastic-bar']],lds:['Structures légères',['low-density-structure','casting-low-density-structure']],
  blue:['Circuits bleus',['processing-unit']],fuel:['Carburant de fusée',['rocket-fuel']],part:['Pièces de fusée',['rocket-part']],labs:['Recherche',[]]
 };
 const noResearch=()=>Object.fromEntries(Object.keys(megaResearch).map(k=>[k,0]));
-const megaDefault=()=>({rate:1000,machines:4,modules:4,beacons:0,beaconQuality:4,levels:noResearch()});
+const megaDefault=()=>({rate:1000,machines:4,modules:4,beacons:0,beaconQuality:4,advanced:true,levels:noResearch()});
 const megaPresets={
- standard:['Sans module',{machines:0,modules:-1,beacons:0,beaconQuality:0}],
- legendary:['Légendaire',{machines:4,modules:4,beacons:0,beaconQuality:4}],
- beacons:['Légendaire + 8 diffuseurs',{machines:4,modules:4,beacons:8,beaconQuality:4}]
+ standard:['Sans module',{machines:0,modules:-1,beacons:0,beaconQuality:0,advanced:false}],
+ legendary:['Légendaire',{machines:4,modules:4,beacons:0,beaconQuality:4,advanced:true}],
+ beacons:['Légendaire + 8 diffuseurs',{machines:4,modules:4,beacons:8,beaconQuality:4,advanced:true}]
 };
 const whole=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 const validMega=c=>!!c&&typeof c.rate==='number'&&c.rate>=1&&c.rate<=100000&&whole(c.machines,0,4)&&whole(c.modules,-1,4)&&
- whole(c.beacons,0,12)&&whole(c.beaconQuality,0,4)&&!!c.levels&&Object.keys(megaResearch).every(k=>whole(c.levels[k],0,300));
+ whole(c.beacons,0,12)&&whole(c.beaconQuality,0,4)&&typeof c.advanced==='boolean'&&!!c.levels&&Object.keys(megaResearch).every(k=>whole(c.levels[k],0,300));
 let megaPlan=megaDefault(),megaOpen=-1;
-try{const c=JSON.parse(localStorage.getItem(megaStore));if(validMega(c))megaPlan=c}catch{}
+try{const c={...megaDefault(),...JSON.parse(localStorage.getItem(megaStore))};if(validMega(c))megaPlan=c}catch{}
 
+// Filière spécialisée : métal fondu, et machines à bonus natif ou à huit modules quand la recette le permet.
+const casting=['iron-ore-melting','copper-ore-melting','casting-iron','casting-copper','casting-steel','casting-iron-gear-wheel','casting-iron-stick','casting-copper-cable','casting-pipe','casting-low-density-structure','concrete-from-molten-iron'];
+function bestMachine(key,m){
+ const made=db[key][4];
+ for(const k of ['electromagnetic-plant','foundry'])if(made.includes(k))return k;
+ return made.includes('cryogenic-plant')&&!db[key][7].includes('productivity')?'cryogenic-plant':m;
+}
 function megaMachine(m,key,cfg){
  const a=mach[m],power=q=>1+.3*qualityLevel[q];
  const p=cfg.modules>=0&&!db[key][7].includes('productivity')?a.modules||0:0;
@@ -57,9 +64,14 @@ function leastRaw(A,b,cost){
 }
 function megaStage(j,cfg,crack=true){
  const s=core[51+j],k=cfg.rate/levels[0],drills=s[6].filter(r=>r[1].endsWith('mining-drill'));
- const list=s[6].filter(r=>!drills.includes(r)).map(r=>[r[0],r[1]]);
+ const list=s[6].filter(r=>!drills.includes(r)).map(r=>[r[0],cfg.advanced?bestMachine(r[0],r[1]):r[1]]);
  if(crack&&list.some(r=>r[0]==='advanced-oil-processing')&&!list.some(r=>r[0]==='heavy-oil-cracking'))list.push(['heavy-oil-cracking','chemical-plant']);
  const raw=new Set(Object.keys(s[7]));
+ if(cfg.advanced&&(raw.has('iron-ore')||raw.has('copper-ore'))){
+  const used=new Set(list.flatMap(([key])=>[...Object.keys(db[key][2]),...Object.keys(db[key][3])]));
+  for(const key of casting)if(key.endsWith('-melting')||Object.keys(db[key][3]).some(k=>used.has(k)))list.push([key,'foundry']);
+  raw.add('calcite');
+ }
  const recipes=list.map(([key,m])=>{
   const e=megaMachine(m,key,cfg),[,t,inputs,outputs,,,skip]=db[key],net={};
   const add=(id,x)=>net[id]=(net[id]||0)+x;
@@ -100,11 +112,11 @@ function megaResult(){
   <div class="megaBody"><p><b>Arrivages</b> ${Object.entries(s.need).sort((a,b)=>b[1]-a[1]).map(([k,n])=>names(k)+' '+rate(k,n)).join(' · ')}</p>
   ${Object.keys(s.surplus).length?`<p><b>À évacuer</b> ${Object.entries(s.surplus).sort((a,b)=>b[1]-a[1]).map(([k,n])=>names(k)+' '+rate(k,n)).join(' · ')}</p>`:''}
   ${table(['Recette','Machine','Nombre','Productivité','Vitesse'],s.rows.sort((a,b)=>b.count-a.count).map(r=>[names(r.key),names(r.m),fmt(r.count),'+'+fmt(100*r.prod)+' %',fmt(r.speed)]))}</div></details>`).join('')}</div>
- <p class="content fine">Les foreuses restent sans module ni diffuseur. Chaque atelier est calculé séparément, avec les ressources brutes les plus basses possibles. La ligne « ${stages[8].name} » vaut pour une planète exportatrice de fioles. Les composants importés d’une autre planète apparaissent dans les arrivages, sans leur fabrication. La recherche réelle suppose des biolaboratoires remplis de P3 et des fioles fraîches. Un diffuseur sert plusieurs machines, donc sa consommation dépend de ton implantation.</p>`;
+ <p class="content fine">${megaPlan.advanced?'La filière spécialisée fond le minerai de Nauvis avec de la calcite et utilise fonderies, usines électromagnétiques et cryogéniques. ':''}Les foreuses restent sans module ni diffuseur. Chaque atelier est calculé séparément, avec les ressources brutes les plus basses possibles. La ligne « ${stages[8].name} » vaut pour une planète exportatrice de fioles. Les composants importés d’une autre planète apparaissent dans les arrivages, sans leur fabrication. La recherche réelle suppose des biolaboratoires remplis de P3 et des fioles fraîches. Un diffuseur sert plusieurs machines, donc sa consommation dépend de ton implantation.</p>`;
 }
 function saveMega(){try{localStorage.setItem(megaStore,JSON.stringify(megaPlan))}catch{}}
 function setMega(field,value){
- const next={...megaPlan,levels:{...megaPlan.levels}},v=num(value);
+ const next={...megaPlan,levels:{...megaPlan.levels}},v=field==='advanced'?value==='1':num(value);
  if(field in megaResearch)next.levels[field]=v;else next[field]=v;
  if(!validMega(next)){$('megaResult').innerHTML='<p class="content">Vérifie la valeur saisie. La cadence va de 1 à 100 000 et les niveaux de 0 à 300.</p>';return}
  megaPlan=next;saveMega();$('megaResult').innerHTML=megaResult();
@@ -115,7 +127,7 @@ function megaCard(){
  const number=(field,label,v,max)=>`<label>${label}<input type="number" inputmode="numeric" min="0" max="${max}" value="${v}" oninput="setMega('${field}',this.value)"></label>`;
  return `<section class="card megaCalc" id="megaCalc"><div class="cap">${ico('calc')}<h2>Calculateur de mégabase</h2></div>
  <div class="content"><div class="inline">${Object.entries(megaPresets).map(([k,[label]])=>`<button class="block" onclick="megaPreset('${k}')">${label}</button>`).join('')}</div>
- <div class="fields">${number('rate','Fioles/min par couleur',c.rate,100000)}${pickQ('machines','Qualité des machines')}${pickQ('modules','Modules P3','Aucun')}${number('beacons','Diffuseurs par machine',c.beacons,12)}${pickQ('beaconQuality','Qualité diffuseurs + V3')}</div>
+ <div class="fields">${number('rate','Fioles/min par couleur',c.rate,100000)}<label>Filière<select onchange="setMega('advanced',this.value)"><option value="0" ${c.advanced?'':'selected'}>Classique</option><option value="1" ${c.advanced?'selected':''}>Fonderies et usines spécialisées</option></select></label>${pickQ('machines','Qualité des machines')}${pickQ('modules','Modules P3','Aucun')}${number('beacons','Diffuseurs par machine',c.beacons,12)}${pickQ('beaconQuality','Qualité diffuseurs + V3')}</div>
  <details class="megaLevels"><summary>Tes recherches de productivité</summary><p>Entre les niveaux atteints en jeu. Chacun ajoute 10 %, avec un plafond de 300 % par recette.</p><div class="fields">${Object.entries(megaResearch).map(([k,[label]])=>number(k,label,c.levels[k],300)).join('')}</div></details></div>
  <div id="megaResult">${megaResult()}</div></section>`;
 }

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm');
-const files=['dataset','tech-data','campaign','factory','blueprints','tools','trends','research','ateliers','references','building','megabase','views'];
+const files=['dataset','tech-data','campaign','factory','blueprints','tools','trends','research','ateliers','references','building','megabase','legendary','views'];
 process.chdir(__dirname+'/dist');
 const main=files.map(n=>fs.readFileSync(n+'.js','utf8')).join('\n');
 const elements={};const localStorage={getItem:k=>localStorage[k],setItem:(k,v)=>localStorage[k]=v};
@@ -186,6 +186,30 @@ async function verify(){
  assert.equal(megaMachine('cryogenic-plant','cryogenic-science-pack',megaDefault()).p,8);
  nearly(realResearch({...megaDefault(),rate:950}),950/.475*2);
  assert(!/undefined|NaN|Infinity/.test(mega(51)));
+ // Filière spécialisée : jamais plus de minerai que la filière classique.
+ for(const cfg of [{...plain,advanced:true},megaDefault()])for(const j of [0,8]){
+  const old=megaStage(j,{...cfg,advanced:false}),neu=megaStage(j,cfg);
+  assert(neu.rows.some(r=>r.key==='iron-ore-melting'&&r.m==='foundry')&&neu.need.calcite>0);
+  assert(neu.need['iron-ore']<old.need['iron-ore']&&neu.count<old.count,neu.name);
+ }
+ // Qualité : valeurs de référence.
+ nearly(total(rollQuality(0,.1)),1);nearly(rollQuality(0,.1)[4],.0001);nearly(qualityChance(4,{tier:3,quality:4}),.25);
+ const q0={tier:3,quality:0,prod:-1},q4={tier:3,quality:4,prod:4},none=noResearch(),lots=(id,c,l=none)=>1/loopYield(id,c,l).yield;
+ assert(Math.abs(lots('q3',q0)-245.76)<.1);assert(Math.abs(lots('q3',q4)-29.57)<.01);
+ assert.equal(capLevel('electromagnetic-plant',4),13);assert.equal(capLevel('foundry',4),15);
+ const top=loopYield('blue',q4,{...none,blue:13});assert(Math.abs(top.yield-4)<1e-4);assert.equal(top.first.p,5);
+ assert(Math.abs(loopYield('lds',q4,{...none,lds:15}).yield-4)<1e-4);
+ assert(loopYield('blue',q4,{...none,blue:12}).yield<4);
+ for(const [id,recipe,m] of legendLoops){
+  assert(db[recipe][4].includes(m),id);const y=loopYield(id,q0,none).yield;assert(y>0&&y<1,id);
+  const back=db[(recipe==='casting-low-density-structure'?'low-density-structure':recipe==='concrete-from-molten-iron'?'concrete':recipe)+'-recycling'];
+  for(const [k,n] of Object.entries(db[recipe][2]))if(!liquids.has(k)){const made=Object.values(db[recipe][3])[0];assert(Math.abs((back[3][k]||0)*made-n/4)<.02,id+' '+k)}
+ }
+ const ids=tutorials().flatMap(g=>g[1].map(t=>t[0]));assert.equal(new Set(ids).size,ids.length);
+ for(const p of [q0,q4])for(const lv of [0,13,20]){legendPlan=p;megaPlan.levels.blue=megaPlan.levels.lds=lv;assert(ids.includes(legendAdvice()[2]));assert(!/undefined|NaN|Infinity/.test(legendPage()))}
+ for(const k of legendTargets){assert(db[k],k);for(const [id,n] of Object.entries(shopping(k,3)))assert(n>0&&names(id),k)}
+ assert.equal(shopping('electromagnetic-plant',2)['holmium-plate'],300);
+ console.log('Megabase solver and',ids.length,'legendary tutorials checked.');
  state=empty();state.expert=true;
  assert(finished(0)&&finished(49)&&!finished(50)&&studied('captivity')&&!studied('promethium-science-pack')&&validData(state));
  state=empty();

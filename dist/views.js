@@ -5,7 +5,7 @@ function nauvisEntry(i){
 function nav(){
  $('head').innerHTML=`<button class="icon mobile" onclick="drawer(true)" aria-label="Choisir un jalon">${ico('menu',24)}</button>
  <button class="brand" onclick="choose(state.i,0)"><img src="logo.svg" alt="">FACTORIO<span>ATLAS</span></button>
- <nav>${['Parcours','Production','Plans de base'].map((l,i)=>`<button class="${tab===i?'selected':''}" onclick="choose(state.i,${i})">${ico(['route','graph','plan'][i])}${l}</button>`).join('')}<button class="chartTab ${tab===5?'selected':''}" onclick="choose(state.i,5)">${ico('trend')}Graphiques</button><button class="desktop ${tab===3?'selected':''}" onclick="choose(state.i,3)">${ico('layers')}Mégabase</button></nav>
+ <nav>${['Parcours','Production','Plans de base'].map((l,i)=>`<button class="${tab===i?'selected':''}" onclick="choose(state.i,${i})">${ico(['route','graph','plan'][i])}${l}</button>`).join('')}<button class="chartTab ${tab===5?'selected':''}" onclick="choose(state.i,5)">${ico('trend')}Graphiques</button><button class="${tab===3?'selected':''}" onclick="choose(state.i,3)">${ico('layers')}Mégabase</button><button class="${tab===6?'selected':''}" onclick="choose(state.i,6)">${ico('target')}Légendaire</button></nav>
  <div class="access"><button class="save" onclick="choose(state.i,4)">${ico('book',19)}<span>Journal</span></button><button class="toolbtn" onclick="toolsMenu()">${ico('gear',21)}<span>Outils</span></button></div>`;
 }
 function fold(i){expanded=expanded===i?-1:i;side();const el=$('chap'+i);if(el && el.getBoundingClientRect().top<$('side').getBoundingClientRect().top)el.scrollIntoView({block:'nearest'})}
@@ -15,7 +15,7 @@ function side(){
  const percent=state.expert?Math.floor(lateDone*100/late):Math.floor(won*100/victory);
  $('side').innerHTML=`<div class="summary"><div class="row"><strong>${state.expert?'Partie avancée':'Vers la victoire'}</strong><b>${percent} %</b><button class="mobile icon" onclick="drawer(false)" aria-label="Fermer">${ico('close')}</button></div>
  <div class="progress"><div style="width:${percent}%"></div></div><div class="muted">${state.expert?lateDone+' / '+late+' jalons depuis le prométhium':won+' / '+victory+' jalons · '+extra+' / '+(114-victory)+' facultatifs'}</div></div>
- <div class="journey"><button class="navGuide" onclick="startGuide()">${ico('book',18)} Préparer la partie</button><a class="navGuide nauvisJump" href="nauvis.html">${ico('plan',18)} Plan 2D de Nauvis</a>
+ <div class="journey"><button class="navGuide" onclick="startGuide()">${ico('book',18)} Préparer la partie</button><a class="navGuide nauvisJump" href="nauvis.html">${ico('plan',18)} Plan 2D de Nauvis</a><button class="navGuide" onclick="choose(state.i,6)">${ico('target',18)} Tout en légendaire</button>
  ${chapterNames.map((name,c)=>{
  const ids=chapterIds(c);return `${c===12?'<div class="milestone">Mégabase · 7 paliers</div>':''}<section class="world ${chapter(i)===c?'here':''}">
  <button class="worldname" id="chap${c}" aria-expanded="${expanded===c}" onclick="fold(${c})">${c<12?planet(core[ids[0]][1]):pic('promethium-science-pack')}<strong>${name}</strong><span>${ids.filter(finished).length}/${ids.length}</span>${ico(expanded===c?'down':'right',16)}</button>
@@ -119,7 +119,8 @@ function taskIcon(t,m,j){
 }
 function render(){
  const i=state.i,m=inspect();
- nav();side();$('page').innerHTML=[journey,production,plans,mega,journal,trendPage][tab](i,m);
+ nav();side();$('page').innerHTML=[journey,production,plans,mega,journal,trendPage,legendPage][tab](i,m);
+ $('head').querySelector?.('nav .selected')?.scrollIntoView?.({block:'nearest',inline:'center'});
  document.title=m.s[2]+' · Atlas Factorio';
  if(tab===2)bindPlan();if(tab===3)freight();if(tab===4)journalRows();if(tab===5)bindTrends()
 }
