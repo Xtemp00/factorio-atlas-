@@ -1,0 +1,224 @@
+const fs=require('node:fs'),vm=require('node:vm');
+const files=['dataset','tech-data','campaign','factory','blueprints','tools','trends','research','ateliers','references','building','views'];
+process.chdir(__dirname+'/dist');
+const main=files.map(n=>fs.readFileSync(n+'.js','utf8')).join('\n');
+const elements={};const localStorage={getItem:k=>localStorage[k],setItem:(k,v)=>localStorage[k]=v};
+const document={getElementById:id=>elements[id]??={style:{},focus(){},addEventListener(){},showModal(){this.open=true},close(){this.open=false}},querySelectorAll:()=>[],querySelector:()=>null,body:{classList:{toggle(){}}},addEventListener(){}};
+vm.runInNewContext(main+'\n;('+verify.toString()+')()', {console,document,window:{scrollTo(){}},localStorage,Blob,Response,btoa,CompressionStream,Buffer,setTimeout(){},clearTimeout(){},require});
+async function verify(){
+ const assert=require('node:assert'),fs=require('node:fs'),z=require('node:zlib');
+ const nearly=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' vs '+b);
+ assert.equal(core.length,114);assert.equal(legendary.length,63);
+ const decode=code=>JSON.parse(z.inflateSync(Buffer.from(code.trim().slice(1),'base64')));
+ const book=decode(fs.readFileSync('Atlas-39-plans.txt','utf8')).blueprint_book;
+ assert.equal(book.blueprints.length,39);
+ assert.equal(builtLines.length,39);
+ assert.equal(new Set(builtLines.map(l=>l.id)).size,39);
+ const listed=new Set(core.flatMap((_,i)=>[...suggestions(i),...extraRefs(i)]));
+ assert.equal(listed.size,90);
+ for(const key of listed)assert(planIndex[key][0]>0 && (bpTitles[key]||planIndex[key][2]));
+ builtLines.forEach((l,j)=>{
+  const bp=decode(l.str).blueprint;
+  assert.equal(JSON.stringify(bp),JSON.stringify(book.blueprints[j].blueprint));
+  assert.equal(bp.entities.length,l.tiles.length);
+  assert(l.five>0&&l.twenty>l.five);
+  assert(lineSupply(l).every(x=>Number.isFinite(x)&&x>0));
+  for(const n of l.stages){
+   state.i=n-1;
+   const m=inspect();
+   assert(l.key==='power'?m.power>0:m.supplies[l.key]>0,l.id+' at '+n);
+   assert(!/NaN|undefined|Infinity/.test(lineContent(l,m)));
+  }
+ });
+ assert.equal(laneCounts(30,15,1,0,false).lines,2);
+ assert.equal(laneCounts(240,60,4,15,false).lines,2);
+ assert.equal(laneCounts(1200,15,1,15,true).lines,2);
+ assert.equal(lineById('verts').twenty,3600);
+ assert.equal(lineById('chemical').n,17);
+ assert.equal(lineById('chemical').twenty,1260);
+ console.log('Verified 39 import strings against the book, construction costs, 90 referenced plans and transport capacities.');
+ assert.equal(Object.keys(techBook).length,109);
+ assert.deepEqual(studySteps(0),['steam-power','electronics','automation-science-pack','electric-mining-drill']);
+ assert.equal(studyTime(studyBudget(studySteps(0)).seconds),'4 min 10 s');
+ assert.equal(studyBudget(studySteps(0)).packs['automation-science-pack'],25);
+ assert.deepEqual(starterCosts[0].map((_,j)=>total(starterCosts.map(x=>x[j]))),[251,68,35,10]);
+ assert(!validStudies({'rogue-tech':true}));
+ for(const profile of [false,true]){
+  const seen=new Set(),usablePacks=new Set();
+  for(let i=0;i<114;i++){
+   const plan=studyPlan(i,profile),s=originStage(i,profile);
+   const unlock=k=>{
+    const t=techBook[k];assert(t&&!seen.has(k)&&studyOwner[k]===i,k);
+    for(const p of t.needs)assert(seen.has(p),k+' requires '+p);
+    if(t.trigger)assert(studyActions[k],k);
+    else {
+     assert(t.seconds>0&&t.count>0);
+     for(const p of t.packs)assert(usablePacks.has(p)&&seen.has(p),'Pack unavailable for '+k+' at '+(i+1));
+    }
+    seen.add(k);
+    if(k==='automation-science-pack')usablePacks.add(k); // Hand-crafted in milestone 1.
+   };
+   plan.first.forEach(unlock);
+   for(const stage of [s,oilOption(s,profile&&i>=51)]){
+    for(const [recipe,machine,,flows,p] of stage[6]){
+     for(const key of [recipe,machine]){
+      if(!Object.hasOwn(recipeUnlock,key))assert(machine.endsWith('mining-drill')&&key===recipe,key);
+      else if(recipeUnlock[key])assert(seen.has(recipeUnlock[key]),'Missing '+key+' at '+(i+1));
+     }
+     if(p)assert(seen.has('productivity-module-3')&&seen.has('legendary-quality'));
+    }
+   }
+   for(const k of Object.keys(s[3]))if(k.endsWith('-science-pack'))usablePacks.add(k);
+   plan.later.forEach(unlock);
+   assert(plan.direct.length&&studyClosure(plan.direct).every(k=>seen.has(k)));
+  }
+  assert.equal(seen.size,profile?109:104);
+ }
+ console.log('All 114 technology routes, science pack availability, and unlocks checked in both profiles.');
+ assert.equal(Object.keys(db).length,659);assert.equal(Object.keys(books).length,31);
+ let n=0,checks=0,prints=0;
+ for(let l of [false,true]){
+  state.legend=l;
+  for(let i=l?51:0;i<114;i++){
+   state.i=i;
+   let m=inspect(),s=m.s;
+   nearly(m.drain,total(m.rows.map(r=>r.idle)));
+   nearly(m.power,total(m.rows.map(r=>r.draw)));
+   assert(m.drain<=m.power);
+   checks+=l?0:required(i);
+   assert.equal(s[0],core[i][0]);
+   const balance={...s[7]};
+   for(let r of m.rows){
+    assert(r.x>0&&r.count>0);
+    assert(r.rec[4].includes(r.m));
+    assert(!r.p||!r.rec[7].includes('productivity')&&r.p<=mach[r.m].modules);
+    let calc={};const add=(k,x)=>calc[k]=(calc[k]||0)+x;
+    const [,t,inputs,outputs,,,ignored]=r.rec;
+    const a=mach[r.m],v=(l?a.qualityRecord?.legendary?.speed||a.speed:a.speed)*(1-r.p*.15);
+    const prod=(a.baseEffect?.productivity||0)+.25*r.p;
+    for(let [k,x] of Object.entries(outputs))add(k,(x+(x-(ignored[k]||0))*prod)*r.x*v/t);
+    for(let [k,x] of Object.entries(inputs))add(k,-x*r.x*v/t);
+    if(['stone-furnace','steel-furnace'].includes(r.m))add('coal',-90/4000*r.x);
+    if(r.m==='biochamber')add('nutrients',-r.x*.25*(1+r.p*.8));
+    for(let k in {...calc,...r.f}){
+     nearly(calc[k]||0,r.f[k]||0);
+     if(!r.m.endsWith('mining-drill'))balance[k]=(balance[k]||0)+(r.f[k]||0);
+    }
+    for(let tail of [false,true]){
+     if(tail&&(r.count<=48||!(r.count%48)))continue;
+     const bp=rackBlueprint(r,tail,l),code=await encodePlan(bp);
+     const test=JSON.parse(z.inflateSync(Buffer.from(code.slice(1),'base64')));
+     assert.equal(JSON.stringify(test),JSON.stringify(bp));
+     const cells=new Set();for(let obj of bp.blueprint.entities){
+      assert.equal(obj.quality,l?'legendary':undefined);
+      if(r.p){
+       const request=obj.items[0];
+       assert.equal(request.id.name,'productivity-module-3');
+       assert.equal(request.id.quality,'legendary');
+       assert.equal(request.items.in_inventory.length,r.p);
+       request.items.in_inventory.forEach((slot,index)=>assert(slot.inventory===4&&slot.stack===index));
+      }else assert(!obj.items);
+      const [w,h]=mach[obj.name].size;
+      for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+       const X=obj.position.x-w/2+x,Y=obj.position.y-h/2+y;
+       const pos=X+' '+Y;assert(!cells.has(pos));cells.add(pos);
+      }
+     }
+     prints++;
+    }
+    n++;
+   }
+   for(let k in {...balance,...s[8],...s[3]})nearly(balance[k]||0,(s[8][k]||0)+(s[3][k]||0));
+   for(let ref of suggestions(i)){assert(bpCounts[ref]);assert(bpTitles[ref]);if(ref!=='gr2lqs-4')assert(fs.existsSync('refs/'+ref+'.jpg'))}
+   for(let html of [journey(i,m),production(i,m),plans(i,m)]){
+    assert(!/undefined|NaN|Infinity/.test(html),i+' '+html.match(/.{0,30}(?:undefined|NaN|Infinity).{0,30}/)?.[0]);
+    for(let [,file] of html.matchAll(/(?:src|href)="(i\/[^"]+)"/g))assert(fs.existsSync(file),file);
+   }
+  }
+ }
+ let variants=0;
+ for(let l of [false,true])for(let i=l?51:0;i<114;i++){
+  const s=originStage(i,l),alt=oilOption(s,l);
+  if(s===alt)continue;
+  const bal={...alt[7]};
+  for(let [key,m,x,flows,p] of alt[6]){
+   assert(x>0);if(!m.endsWith('mining-drill'))for(let [k,v] of Object.entries(flows))bal[k]=(bal[k]||0)+v;
+  }
+  for(const k in {...bal,...s[3],...alt[8]})nearly(bal[k]||0,(s[3][k]||0)+(alt[8][k]||0));
+  assert(alt[7]['crude-oil']<s[7]['crude-oil']);variants++;
+ }
+ console.log(variants,'oil variants balanced');
+ state=empty();choose(0,0);
+ for(let i=0;i<114;i++){
+  assert.equal(state.i,i);const s=getStage(i);
+  for(let u=0;u<Object.keys(s[3]).length;u++){
+   const k=Object.keys(s[3])[u],value=lot(s,k);
+   measure(u,{value:String(value-1)});assert(!atGoal(i,u));
+   measure(u,{value:String(value)});assert(atGoal(i,u));
+  }
+  assert(!finished(i));
+  for(const k of studySteps(i))toggleStudy(k);
+  for(let j=0;j<tasks(i).length;j++)tick(j);
+  assert(finished(i));
+  if(!i){revert();assert(!finished(0));tick(tasks(0).length-1)}
+ }
+ assert(core.every((_,j)=>finished(j)));
+ const legacy=JSON.parse(JSON.stringify(state));delete legacy.research;
+ state=migrateStudies(legacy);
+ assert(core.every((_,j)=>finished(j)));
+ assert.equal(state.research['electric-mining-drill'],'legacy');
+ assert(validData(JSON.parse(localStorage.getItem(tag))));
+ state.legend=true;assert(!finished(57));assert.equal(lot(getStage(57),'quantum-processor'),180);
+ assert.equal(lot(getStage(57,false),'quantum-processor'),360);
+ assert.equal(lot(getStage(111,true),'quantum-processor'),43200);assert.equal(lot(getStage(111,false),'quantum-processor'),86400);
+ assert(validData(fromOld({seed:'42',ok0:true,m0x00:'300',m0x01:'150'})));
+ state=empty();state.i=5;trendFocus(5);tc=chartDefault();
+ const hist=timeline();
+ assert.equal(hist.shown.length,6);
+ const end=(key,id)=>seriesOf(hist,key).find(s=>s.k===id).points.at(-1);
+ nearly(end('output','iron-plate').value,765);
+ nearly(end('energy','full').value,4.305);
+ nearly(end('energy','full').raw,2.92);
+ assert.equal(end('energy','full').at,4);
+ tc.mode='each';
+ nearly(end('energy','margin').value,2.92*1.15);
+ nearly(end('use','iron-plate').value,465);
+ const [prod,use]=seriesOf(hist,'balance');
+ nearly(prod.points.at(-1).value,765);
+ nearly(use.points.at(-1).value,465);
+ state.sec=true;
+ nearly(end('output','iron-plate').value,12.75);
+ nearly(end('energy','full').value,2.92);
+ tc=chartDefault();rangeView.scope='all';
+ for(const profile of [false,true]){
+  state.legend=profile;
+  const all=timeline();
+  assert.equal(all.shown.length,114);
+  assert.equal(all.shown.at(-1).h,510);
+  for(const axis of ['hour','index']){
+   tc.axis=axis;
+   const xs=xPositions(all.shown,25,475);
+   assert(xs.every((x,j)=>Number.isFinite(x)&&(!j||x>xs[j-1])));
+   nearly(xs[5],25+450*5/(axis==='hour'?509:113));
+  }
+  for(const kind of Object.keys(seriesKinds)){
+   const series=seriesOf(all,kind),scale=graphScale(series);
+   if(kind==='measured'){assert.equal(series.length,0);continue}
+   assert(series.length);
+   for(const s of series){
+    let peak=0;
+    for(const p of s.points){
+     assert(Number.isFinite(p.raw)&&p.raw>=0);
+     peak=Math.max(peak,p.raw);nearly(p.value,peak);
+     assert(scale.ratio(p.value)>=0&&scale.ratio(p.value)<=1+1e-8);
+    }
+   }
+  }
+  for(const r of all.shown){
+   nearly(r.energy.margin,1.15*r.energy.full);
+   assert(r.energy.running<=r.energy.full+1e-7);
+  }
+ }
+ console.log('Progression graphs passed for both profiles and both horizontal axes.');
+ console.log('Verified',n,'recipes,',prints,'blueprint blocks,',checks,'controls. All 114 milestones pass.');
+}

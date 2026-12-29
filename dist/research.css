@@ -1,0 +1,93 @@
+/* Ordre de recherche et coût des technologies */
+.studies .cap,.studyBar,.studyBar>div,.techTitle,.costLine,.scienceCost,.studyTotal,.studyTotal span,.studyProgress,.byAction,.studyTools,.labSummary,.labSummary label{display:flex;align-items:center}
+.studies .cap,.studyBar,.costLine,.studyTotal,.labSummary,.studyBar>div{flex-wrap:wrap}
+.studies .cap{background:linear-gradient(108deg,#22272c,#1a1d21 62%);gap:12px}
+.studyProgress{background:#32383e;line-height:1;border-radius:6px;padding:6px 10px;color:#e3e7ed;font-size:14px;font-weight:600}
+.studyOpen{margin-left:auto;font-size:15px;gap:8px}
+.studyIntro,.studyFoot{color:#d2dbe3;font-size:16px;line-height:1.55;padding:16px 22px}
+.studyFoot{border-top:1px solid var(--line);font-size:15px;background:#1a2226;color:#b1d5e0}
+.phaseHead{padding:10px 22px;color:#ffc17e;background:#29241f;letter-spacing:.085em;text-transform:uppercase;font-size:13px;font-weight:700}
+.studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.researchItem{align-items:flex-start;justify-content:flex-start;gap:14px;text-align:left;background:#1a1d21;padding:18px 22px;min-width:0}
+.researchItem:only-child,.researchItem:last-child:nth-child(odd){grid-column:1/-1}
+.researchItem:focus-visible{outline:2px solid #ffac58;outline-offset:-3px}
+.researchItem:hover{background:#21262b}
+.researchItem .box{margin-top:2px}
+.researchItem:hover .box{border-color:var(--orange)}
+.researchItem.checked{background:#192522}
+.researchItem.checked .box{background:#7dd6ab;border-color:#7dd6ab}
+.researchItem.checked .techTitle{color:#9fe0c0}
+.techCopy{display:flex;flex-direction:column;min-width:0;gap:7px;line-height:1.38}
+.techTitle{gap:9px;font-weight:600;color:#f5f7fb;font-size:18px;line-height:1.35;align-items:baseline}
+.techTitle small{font-size:14px;font-weight:700;color:#ffa257}
+.techAction{color:#bdc6cf;font-weight:500;line-height:1.45;font-size:15px}
+.costLine{gap:6px 13px}
+.byAction,.scienceCost{gap:5px;font-weight:600;line-height:1.4;font-size:14px}
+.byAction{color:#91d6bc}
+.scienceCost{flex-wrap:wrap;color:#f6d2a3;gap:2px}
+.scienceCost strong{font-weight:600;margin-left:4px}
+.scienceCost img,.studyTotal img{width:24px;height:24px;object-fit:contain}
+.timeCost{font-weight:500;font-size:14px;color:#b9c9de}
+.studyTotal{padding:12px 22px;gap:7px 16px;border-top:1px solid var(--line);background:#16191c}
+.studyTotal b,.studyTotal span{gap:6px;font-size:15px;font-weight:600}
+.studyTotal b{color:#bdc6ce}
+.priorTech{border-top:1px solid var(--line)}
+.priorTech summary{cursor:pointer;color:#d4dde6;font-size:15px;font-weight:600;padding:14px 22px}
+.priorTech summary::marker{color:#ffa957}
+.priorTech summary span{margin-left:10px;color:#a8b7c8;font-weight:500}
+.priorTech>div{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 18px}
+.studyJump{gap:7px;min-height:32px;text-align:left;background:#232931;color:#dce4ee;border:1px solid #353d46;border-radius:7px;padding:5px 10px;font-size:14px}
+.studyJump small{color:#ffb56a;font-size:13px;font-weight:600}
+.studyJump.known,.studyLink.known{color:#92d9b6}
+.studyJump:hover,.studyLink:hover{border-color:#ffab57;color:#ffab57}
+.studyBar{justify-content:space-between;padding:15px 20px;gap:10px}
+.studyBar>div{gap:8px 11px}.studyBar>div svg{color:var(--orange)}
+.studyBar small{color:#a7b3bf;font-size:15px}
+.studyBar button{font-size:15px}
+.studyTools{gap:12px;margin:18px 0}
+.studyTools label{flex:1;min-width:0;display:grid;gap:6px;font-size:14px}
+.studyTools input,.studyTools select{min-width:0;font-size:15px}
+.labSummary{gap:10px 16px;color:#ffd9ac;background:#29251f;padding:12px 15px;border-radius:7px}
+.labSummary label{gap:8px;margin-left:auto}
+.labSummary input[type=number]{width:88px;padding:6px 9px}
+.labHint{font-size:14px;color:#a6b1bc;display:block;margin:10px 0 16px}
+.treeRow{display:grid;align-items:start;gap:16px;grid-template-columns:116px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.studyLink{justify-content:flex-start;color:#fcbc78;font-weight:600;font-size:14px;min-height:26px;gap:4px}
+.treeRow>div{display:grid;gap:6px}
+.treeRow>div>strong{font-size:17px}
+.treeRow small{font-size:14px;color:#b2beca;line-height:1.5}
+@media(max-width:1200px){
+ .researchItem{padding:16px;gap:11px}
+ .studyIntro,.phaseHead,.studyTotal,.studyFoot,.priorTech summary,.priorTech>div{padding-inline:16px}
+ .techTitle{font-size:17px}
+}
+@media(max-width:760px){
+ .studyGrid{grid-template-columns:minmax(0,1fr)}
+ .studies .cap{gap:8px}
+ .studyOpen{font-size:14px}
+ .techAction,.studyIntro{font-size:15px}
+ .phaseHead{font-size:12px}
+ .studyTools{align-items:stretch;flex-direction:column}
+ .treeRow{grid-template-columns:minmax(0,1fr);gap:5px;padding:12px 0}
+ .labSummary label{margin-left:0}
+ .labSummary{font-size:15px}
+ .heroControls span{max-width:100%}
+}
+@media(max-width:460px){
+ .studyOpen{margin-left:0;flex-basis:100%}
+ .studyProgress{margin-left:auto}
+ .priorTech summary span{display:block;margin:4px 0 0 16px}
+ .techTitle{gap:6px}
+ .researchItem{padding:15px 13px}
+ .studyBar{padding:16px}
+ .studyBar small{flex-basis:100%}
+ .studyBar>div{row-gap:5px}
+ .scienceCost img,.studyTotal img{width:22px;height:22px}
+}
+.starterPanel p{color:#c5ced8;padding:0 22px 16px;font-size:15px;line-height:1.5}
+.starterPanel .scroller{margin-bottom:14px}
+.starterPanel table tr:last-child td{font-weight:600;color:#ffbe7b}
+.starterPanel td:not(:first-child),.starterPanel th:not(:first-child){text-align:right}
+.starterPanel table td:first-child{min-width:135px;white-space:normal}
+.workshopStudy{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0;color:#ced6df}
+.workshopStudy b{margin-right:5px}

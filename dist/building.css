@@ -1,0 +1,88 @@
+/* Ateliers, ports de raccordement et essais */
+.fieldNote .cap,.built .cap,.extraRefs .cap,.lineTop,.linePorts,.linePorts span,.partsList>div,.partsList span,.bpBrief,.bpBrief span,.lineTop label,.lineExplain .inline{display:flex;align-items:center}
+.fieldNote .cap,.built .cap,.lineTop,.linePorts,.partsList>div,.bpBrief,.lineExplain .inline{flex-wrap:wrap}
+.fieldNote .cap .textAction{margin-left:auto;font-size:15px;gap:4px}
+.fieldBody,.lineExplain{display:grid;gap:12px;padding:18px 22px 21px}
+.fieldBody p,.lineExplain p{line-height:1.55;color:#c4cfd8}
+.fieldBody p:first-child,.lineExplain p:first-child{color:#edf1f4}
+.fieldBody b{color:#efd5ad;font-weight:600}
+.fieldBody .inline,.lineExplain .inline{gap:12px 20px;flex-wrap:wrap}
+.benchTag{padding:5px 10px;border:1px solid #335c4e;border-radius:6px;color:#8ce4bb;background:#1a302a;font-weight:600;font-size:14px;margin-left:auto}
+.lineTop{gap:14px;padding:16px 21px 12px;justify-content:space-between}
+.lineTop label{min-width:0;gap:12px;font-size:15px;color:#abb8c4;flex:1}
+.lineTop select{min-width:0;max-width:480px;color:#e6ebf0;font-weight:600}
+.lineTop .inline{gap:7px}
+.lineTop .block{min-height:34px;padding:7px 10px}
+.linePorts{gap:8px 18px;font-size:14px;padding:0 21px 16px}
+.linePorts span,.partsList span,.bpBrief span{gap:6px;color:#ccd4df}
+.linePorts strong,.partsList b{color:#fff;font-weight:600}
+.linePorts .item,.partsList .item,.bpBrief .item{width:24px;height:24px}
+.linePorts b,.tilePaper b{background:var(--tone);display:grid;place-items:center;min-width:20px;height:20px;font-size:13px;font-weight:800;line-height:1;color:#121820;border-radius:4px}
+.tileLine{--tile:28px;display:grid;align-items:center;overflow:auto;background:#111923;scrollbar-color:#586676 #10161c;min-height:184px;max-height:min(65vh,570px);border-block:1px solid #38424c;overscroll-behavior:contain}
+.tilePaper{width:calc(var(--cw)*var(--tile));height:calc(var(--ch)*var(--tile));position:relative;margin:var(--tile) auto;background-image:linear-gradient(to right,#3345568a 1px,transparent 1px),linear-gradient(to bottom,#3345568a 1px,transparent 1px);background-size:var(--tile) var(--tile)}
+.tilePart,.tilePaper b{position:absolute;display:grid;place-items:center;left:calc(var(--x)*var(--tile));top:calc(var(--y)*var(--tile));width:calc(var(--a,1)*var(--tile));height:calc(var(--b,1)*var(--tile))}
+.tilePart img{position:absolute;width:90%;height:90%;object-fit:contain}
+.tilePart.device{background:#324457;box-shadow:inset 0 0 0 2px #6c839a;border-radius:6%}
+.tilePart.minor{background:#1b2731}
+.tilePart img.tileRecipe{right:4%;bottom:4%;width:43%;height:43%;border:1px solid #f6b765;border-radius:18%;background:#172029}
+.tilePaper b{min-width:0;font-size:calc(var(--tile)*.56);outline:2px solid #0e131a}
+.tilePart.conveyor{background:#53432a;color:#ffcc71;box-shadow:inset 0 0 0 1px #352d20}
+.tilePart.lift{border-radius:50%;background:#b88a35;color:#11171e;box-shadow:inset 0 0 0 2px #17202b}
+.tilePart.fast-inserter{background:#6eaff4}
+.tilePart.long-handed-inserter{background:#f28174}
+.tilePart.burner-inserter{background:#adb4bc}
+.lineArrow{font-size:calc(var(--tile)*.64);font-weight:700;font-family:sans-serif;line-height:1}
+.benchKpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.benchKpis>div{display:grid;gap:3px;padding:15px 20px;background:#1c2127}
+.benchKpis b{font-size:clamp(20px,1.8vw,27px);line-height:1.12;font-family:var(--heading);font-weight:600}
+.benchKpis>div:nth-child(3) b{color:#93e5bf}
+.benchKpis small,.bpBrief,.extraGrid article>small{font-size:14px;color:#acb9c9}
+.lineExplain .fine{font-size:15px;color:#b1bfce}
+.lineExplain a.secondary,.inline a.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin:0}
+.partsList summary,.planCheck summary{cursor:pointer;font-size:15px;color:#d9e3ed;font-weight:600;padding:7px 0}
+.partsList summary::marker,.planCheck.caution summary,.warnBench,.lineExplain .warnBench{color:#ffc383}
+.partsList>div,.bpBrief{gap:8px 14px;margin:6px 0 10px}
+.extraRefs>.fine{padding:14px 20px}
+.extraGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:1px;background:var(--line)}
+.extraGrid article{background:#191d22;min-width:0;padding:16px 20px}
+.extraGrid article>a{font-weight:600;font-size:18px;margin:5px 0 12px;color:#edf2f7;overflow-wrap:anywhere}
+.extraGrid article>a:hover{color:var(--orange)}
+.planCheck{margin:8px 0 6px}
+.planCheck p{color:#bdc9d6;font-size:15px;line-height:1.48;padding-block:4px}
+.planCheck summary{color:#91d7b6}
+.benchList button{width:100%;text-align:left;justify-content:flex-start;border-top:1px solid #36404b;padding:12px 0;font-weight:600;gap:10px}
+.benchList button:hover{color:var(--orange)}
+.benchList small{display:block;color:var(--muted);font-size:14px}
+.benchList .item{height:30px;width:30px}
+.benchList b{white-space:nowrap;margin-left:auto;font-size:15px;color:#97ddc2}
+.benchList{margin-top:16px}
+.flowTuning{display:grid;grid-template-columns:1.4fr 1fr .8fr .7fr;gap:12px}
+.flowTuning label{min-width:0;font-size:14px;color:#bfcdda;display:grid;gap:5px}
+.flowTuning select,.flowTuning input{min-width:0;font-size:15px}
+.flowModal .scroller{max-height:52vh}
+.flowModal .scroller th{position:sticky;top:0;background:#222933;z-index:1}
+.flowModal .scroller th,.flowModal .scroller td{padding:12px 10px}
+.flowModal .scroller td:first-child{min-width:144px;white-space:normal}
+.flowModal .scroller .item{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+@media(max-width:980px){
+ .fieldBody,.lineExplain,.extraGrid article{padding:15px 16px}
+ .benchKpis>div{padding:12px 15px}
+ .linePorts,.lineTop{padding-inline:16px}
+ .linePorts{gap:8px 13px}
+}
+@media(max-width:740px){
+ .benchKpis,.flowTuning{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fieldBody p,.lineExplain p{font-size:15px}
+ .fieldNote .cap .textAction{margin-left:0;flex-basis:100%}
+ .lineTop{gap:8px}
+ .lineTop label{font-size:0;gap:0}
+ .lineTop select{font-size:15px}
+ .benchKpis b{font-size:22px}
+ .lineExplain .inline,.fieldBody .inline{gap:10px}
+ .linePorts span,.partsList span{font-size:14px;gap:5px}
+ .built .cap{gap:8px}
+ .lineExplain .inline .primary,.lineExplain .inline a{font-size:15px;flex:1 1 190px}
+ .lineExplain .inline .textAction{margin:4px auto}
+ .benchTag{font-size:13px}
+}
+@media(max-width:380px){.benchTag{margin:0}.benchKpis>div{padding:10px}.benchKpis small{font-size:13px}.flowTuning{grid-template-columns:1fr}}

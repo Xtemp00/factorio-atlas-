@@ -1,0 +1,40 @@
+﻿Atelier;Jalons;Entités;Unité;Théorie;Mesuré sur 5 min;Mesuré sur 20 min;Écart / théorie sur 20 min (%)
+Vapeur · 1 chaudière et 2 moteurs;1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16 · 18 · 20;8;MW;1,8;1,8;1,8;0,0
+Fer · 4 fours en pierre;1 · 3 · 4 · 5;53;objets/min;75,0;75,2;75,0;0,0
+Fer · 24 fours en pierre;2 · 4 · 5;253;objets/min;450,0;450,0;449,95;-0,01111
+Cuivre · 2 fours en pierre;1 · 3 · 4 · 5;33;objets/min;37,5;37,6;37,5;0,0
+Cuivre · 12 fours en pierre;2 · 4 · 5;133;objets/min;225,0;225,2;225,0;0,0
+Briques · 4 fours en pierre;2;57;objets/min;75,0;75,0;75,0;0,0
+Acier · 8 fours en acier;9 · 10 · 12 · 13 · 14 · 15 · 16 · 20 · 30 · 31 · 32;93;objets/min;60,0;59,2;60,0;0,0
+Fer · 12 fours en acier;6 · 7 · 9 · 10 · 12 · 13 · 14 · 15 · 16 · 18 · 20 · 30 · 31 · 32;133;objets/min;450,0;449,6;449,6;-0,08889
+Cuivre · 12 fours en acier;7 · 9 · 10 · 12 · 13 · 14 · 15 · 16 · 18 · 20 · 30 · 31 · 32;133;objets/min;450,0;449,6;449,6;-0,08889
+Rouge · 5 assembleurs 1;3;73;objets/min;30,0;30,0;30,0;0,0
+Engrenages · 1 assembleur 1;3 · 4 · 5;24;objets/min;60,0;60,0;60,0;0,0
+Câbles · 2 assembleurs 1;4 · 5;39;objets/min;240,0;240,0;240,0;0,0
+Convoyeurs · 1 assembleur 1;4 · 5;28;objets/min;120,0;110,8;110,8;-7,66667
+Bras · 1 assembleur 1;4 · 5;34;objets/min;60,0;55,2;55,35;-7,75
+Rouge · 10 assembleurs 1;5;133;objets/min;60,0;60,0;60,0;0,0
+Verte · 12 assembleurs 1;5;157;objets/min;60,0;60,0;60,0;0,0
+Rails · 1 assembleur 2;6 · 31;35;objets/min;180,0;111,0;110,8;-38,44444
+Moteurs · 14 assembleurs 2;9 · 10 · 12 · 14 · 16 · 32;253;objets/min;63,0;64,4;63,0;0,0
+Circuits rouges · 12 assembleurs 2;9 · 10 · 12 · 13 · 14 · 15 · 16 · 20 · 31 · 32;231;objets/min;90,0;89,0;90,0;0,0
+Rouge · 7 assembleurs 2;10;97;objets/min;63,0;63,0;63,0;0,0
+Verte · 8 assembleurs 2;10;109;objets/min;60,0;60,8;60,0;0,0
+Bleue · 17 assembleurs 2;10;304;objets/min;63,75;61,6;63,0;-1,17647
+Spatiale · 4 assembleurs 2;17;83;objets/min;60,0;60,0;60,0;0,0
+Militaire · 7 assembleurs 2;30;134;objets/min;63,0;64,4;63,0;0,0
+Jaune · 10 assembleurs 2;32;185;objets/min;64,28571;61,6;64,45;0,25556
+Chargeurs · 2 assembleurs 2;18 · 19 · 30 · 47 · 48 · 49;37;objets/min;90,0;90,0;90,0;0,0
+Modules P1 · 7 assembleurs 2;31;97;objets/min;21,0;21,0;21,0;0,0
+Briques · 6 fours en acier;30 · 31 · 14;79;objets/min;225,0;225,2;224,95;-0,02222
+Rouge · 4 assembleurs 3;33 · 52;61;objets/min;60,0;60,0;60,0;0,0
+Verte · 5 assembleurs 3;33 · 52;73;objets/min;62,5;62,0;62,5;-0,0
+Bleue · 10 assembleurs 3;33 · 52;185;objets/min;62,5;64,0;63,0;0,8
+Militaire · 4 assembleurs 3;33 · 52;83;objets/min;60,0;60,0;60,0;0,0
+Jaune · 6 assembleurs 3;33 · 52;117;objets/min;64,28571;64,8;63,9;-0,6
+Spatiale · 5 assembleurs 3;53;100;objets/min;125,0;125,0;125,0;-0,0
+Fer · 12 fours électriques;33 · 38 · 46 · 47 · 50 · 52 · 53;153;objets/min;450,0;450,0;450,0;0,0
+Cuivre · 12 fours électriques;33 · 38 · 46 · 47 · 50 · 52;153;objets/min;450,0;450,0;450,0;0,0
+Acier · 12 fours en acier;6;133;objets/min;90,0;89,0;89,95;-0,05556
+Circuits verts · 2 assembleurs 1;4 · 5;43;objets/min;120,0;120,0;120,0;0,0
+Circuits verts · 3 câbles vers 2 circuits;7 · 9 · 10 · 12 · 13 · 14 · 15 · 16 · 20 · 31 · 32;68;objets/min;180;180,0;180,0;0,0

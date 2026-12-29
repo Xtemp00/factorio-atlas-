@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101920"><title>Atlas Factorio · Nauvis en 2D</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="nauvis.css"></head>
+<body>
+<header><a class="brand" href="./" aria-label="Retour à l’Atlas"><span class="back">← Retour</span><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ffb254" d="M1 10 18 1l17 9-17 9z"/><path fill="none" stroke="#ffb254" stroke-width="4" d="m2 17 16 8.5L34 17M2 25l16 8.5L34 25"/></svg>ATLAS <em>FACTORIO</em><small>Plan de construction</small></a><div class="headR"><small>GRAINE &nbsp;<b>14400056</b></small><button id="book"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Classeur · 6 plans</button></div></header>
+<main><div id="rescue"><b>Plan de Nauvis · 6 phases</b><p>Si la carte interactive ne s’affiche pas, ouvre <a href="nauvis-apercu.png">le plan en image</a> ou <a href="nauvis-plans.txt" download>le classeur pour Factorio</a>.</p><a href="nauvis-apercu.png"><img alt="Nauvis au deuxième jalon" src="nauvis-apercu.png" loading="lazy"></a></div><nav aria-label="Phases de construction" id="nav"></nav>
+<div class="layout"><section class="board">
+<div class="hud"><div class="inline"><h1>Nauvis</h1><span class="badge">1 case = 1 tuile</span></div><div class="ctrl"><select id="view" aria-label="Cadrer une zone"><option value="all">Vue globale</option><option value="focus">Zone active</option><option value="plant">Centrale</option><option value="mines">Gisements</option><option value="rows">Fusion</option><option value="manual" disabled>Vue libre</option></select><button id="wires" aria-pressed="true">Courant</button><button id="labels" aria-pressed="true">Repères</button></div></div>
+<div id="space"><canvas id="map" aria-label="Plan de Nauvis. Flèches pour se déplacer, + et − pour zoomer, 0 pour tout cadrer." tabindex="0"></canvas>
+<canvas id="mini" aria-label="Mini-carte de navigation"></canvas>
+<div class="tools"><button id="zin" aria-label="Zoom avant">+</button><button id="zout" aria-label="Zoom arrière">−</button><button id="fit" aria-label="Vue globale" title="Vue globale"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="pointer"></div><div id="tip" hidden></div><div id="probe" hidden><button aria-label="Fermer" id="close">×</button><div id="detail"></div></div></div>
+<div class="bottom"><span style="--c:var(--hot)">Ajouts</span><span style="--c:var(--teal)">Conservé</span><span style="--c:#79aecf">Fer</span><span style="--c:#dc855a">Cuivre</span><span style="--c:#b5a781">Pierre</span><span style="--c:#727989">Charbon</span></div>
+</section>
+<aside id="panel"><div class="titlebar"><span class="eyebrow" id="step"></span><button class="link" id="help">Aide à la pose</button></div><h2 id="title"></h2><p id="summary"></p>
+<div class="advance"><button id="prev" aria-label="Phase précédente">←</button><button class="hot" id="next"></button></div><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copier le plan de cette phase</button>
+<div class="stats" id="stats"></div><h3 id="todoLabel">À construire</h3><ul id="toDo"></ul><div id="result" hidden></div>
+<details id="parts" open><summary>Matériel à ajouter</summary><div id="list"></div></details><details><summary>Comment lire le plan</summary><p>Les six vues proviennent des mêmes coordonnées que le classeur. Clique sur un bâtiment pour lire sa position et son sens de travail. Clique sur une ligne de matériel pour repérer les nouveaux exemplaires.</p><p>Le relief est schématisé. Les tuiles d’eau et de minerai viennent de la carte de départ. Le dessin ne suit pas ta sauvegarde et ne simule pas l’épuisement. Les icônes sont des repères, leur contour donne l’emprise.</p></details>
+</aside></div>
+<div class="foot"><span>Space Age 2.0.77 · Graine 14400056 · Jalons 1 et 2 &nbsp; / &nbsp; Glisse pour te déplacer, zoome puis sélectionne une machine.</span><a href="nauvis-apercu.png">Voir le plan en image</a><button class="link" id="method">Mesures et limites</button></div>
+</main><dialog id="dialog"><div id="content"></div><form method="dialog"><button class="hot">Fermer</button></form></dialog><div role="status" id="toast" hidden></div>
+<script src="nauvis-data.js"></script><script src="nauvis.js"></script></body></html>
