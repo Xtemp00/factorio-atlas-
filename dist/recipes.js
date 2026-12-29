@@ -1,4 +1,4 @@
-// Wube, factorio-data 2.0.72 · Space Age
+// Wube, factorio-data 2.1.28 · Space Age
 const recipes = {
   "iron-plate": ["steel-furnace", 3.2, {"iron-ore": 1.0}, {"iron-plate": 1.0}],
   "copper-plate": ["steel-furnace", 3.2, {"copper-ore": 1.0}, {"copper-plate": 1.0}],
@@ -40,14 +40,14 @@ const recipes = {
   "solid-fuel-from-light-oil": ["chemical-plant", 1.0, {"light-oil": 10.0}, {"solid-fuel": 1.0}],
   "rocket-fuel": ["assembling-machine-2", 15.0, {"solid-fuel": 10.0, "light-oil": 10.0}, {"rocket-fuel": 1.0}],
   "rocket-part": ["rocket-silo", 3.0, {"processing-unit": 1, "low-density-structure": 1, "rocket-fuel": 1}, {"rocket-part": 1.0}],
-  "metallic-asteroid-crushing": ["crusher", 2.0, {"metallic-asteroid-chunk": 1.0}, {"iron-ore": 20.0, "metallic-asteroid-chunk": 0.2}],
-  "oxide-asteroid-crushing": ["crusher", 2.0, {"oxide-asteroid-chunk": 1.0}, {"ice": 5.0, "oxide-asteroid-chunk": 0.2}],
-  "carbonic-asteroid-crushing": ["crusher", 2.0, {"carbonic-asteroid-chunk": 1.0}, {"carbon": 10.0, "carbonic-asteroid-chunk": 0.2}],
+  "metallic-asteroid-crushing": ["crusher", 2, {"metallic-asteroid-chunk": 1}, {"iron-ore": 20, "metallic-asteroid-chunk": 0.3}],
+  "oxide-asteroid-crushing": ["crusher", 2, {"oxide-asteroid-chunk": 1}, {"ice": 5, "oxide-asteroid-chunk": 0.3}],
+  "carbonic-asteroid-crushing": ["crusher", 2, {"carbonic-asteroid-chunk": 1}, {"carbon": 10, "carbonic-asteroid-chunk": 0.3}],
   "space-science-pack": ["assembling-machine-2", 15.0, {"iron-plate": 2.0, "carbon": 1.0, "ice": 1.0}, {"space-science-pack": 5.0}],
   "thruster-fuel": ["chemical-plant", 2.0, {"carbon": 2.0, "water": 10.0}, {"thruster-fuel": 75.0}],
   "thruster-oxidizer": ["chemical-plant", 2.0, {"iron-ore": 2.0, "water": 10.0}, {"thruster-oxidizer": 75.0}],
   "ice-melting": ["chemical-plant", 1.0, {"ice": 1.0}, {"water": 20.0}],
-  "acid-neutralisation": ["chemical-plant", 5.0, {"calcite": 1.0, "sulfuric-acid": 1000.0}, {"steam": 10000.0}],
+  "acid-neutralisation": ["chemical-plant", 0.5, {"calcite": 1, "sulfuric-acid": 100}, {"steam": 1000}],
   "steam-condensation": ["chemical-plant", 1.0, {"steam": 1000.0}, {"water": 90.0}],
   "molten-iron-from-lava": ["foundry", 16.0, {"lava": 500.0, "calcite": 1.0}, {"molten-iron": 250.0, "stone": 10.0}],
   "molten-copper-from-lava": ["foundry", 16.0, {"lava": 500.0, "calcite": 1.0}, {"molten-copper": 250.0, "stone": 15.0}],

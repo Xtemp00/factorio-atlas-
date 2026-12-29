@@ -1,4 +1,4 @@
-﻿Recette;Premier jalon;Durée de base (s);Wube 2.0.77;Kirk McDonald 2.0.55
+﻿Recette;Premier jalon;Durée de base (s);Wube 2.1.28;Kirk McDonald 2.0.55
 iron-plate;1;3,2;OK;OK
 iron-ore-mining;1;1;OK;Extraction
 coal;1;1;OK;Extraction
@@ -44,9 +44,9 @@ rocket-fuel;15;15;OK;OK
 space-platform-foundation;16;10;OK;OK
 asteroid-collector;16;10;OK;OK
 crusher;16;10;OK;OK
-metallic-asteroid-crushing;17;2;OK;OK
-oxide-asteroid-crushing;17;2;OK;OK
-carbonic-asteroid-crushing;17;2;OK;OK
+metallic-asteroid-crushing;17;2;OK;Modifiée en 2.1
+oxide-asteroid-crushing;17;2;OK;Modifiée en 2.1
+carbonic-asteroid-crushing;17;2;OK;Modifiée en 2.1
 space-science-pack;17;15;OK;OK
 gun-turret;18;8;OK;OK
 firearm-magazine;18;1;OK;OK
