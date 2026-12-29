@@ -24,7 +24,7 @@ Le plan à l’échelle couvre les **deux premiers jalons de Nauvis**. Les six v
 
 | Fichier | Utilisation |
 | --- | --- |
-| [Sauvegarde initiale](extras/Nauvis-14400056.zip) | Place ce ZIP intact dans le dossier `saves` de Factorio. Passage obligé pour utiliser le plan. |
+| [Sauvegarde initiale](dist/Nauvis-14400056.zip) | Place ce ZIP intact dans le dossier `saves` de Factorio. Passage obligé pour utiliser le plan. |
 | [Réglages de génération](extras/nauvis.json) | Graine 14400056, taille des gisements 200 %, richesse 300 %, sans falaises et en mode sans ennemis. Donne une autre carte en 2.1. |
 | [Carte des ressources](extras/Nauvis-14400056.html) | Repérer les gisements autour du point de départ. |
 | [Plan autonome](extras/Nauvis-plan-2D.html) | Version transportable qui intègre les données et les icônes dans un fichier. |

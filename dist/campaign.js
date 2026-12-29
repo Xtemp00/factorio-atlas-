@@ -33,7 +33,13 @@ const chapterIds=c=>Array.from({length:splits[c+1]-splits[c]},(_,j)=>splits[c]+j
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=x=>Number(x).toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(x)<.01?7:Math.abs(x)<1?4:2});
 const pad=n=>String(n).padStart(2,'0'),up=n=>Math.ceil(n-1e-8),total=a=>a.reduce((x,y)=>x+y,0);
-const names=k=>fr[k]||en[k]||db[k]?.[0]||k;
+const names=k=>{
+ if(fr[k])return fr[k];
+ if(k.endsWith('-recycling'))return 'Recyclage · '+names(k.slice(0,-10));
+ if(k.startsWith('empty-')&&k.endsWith('-barrel'))return 'Vidange de baril · '+names(k.slice(6,-7));
+ if(k.endsWith('-barrel'))return 'Baril · '+names(k.slice(0,-7));
+ return en[k]||db[k]?.[0]||k;
+};
 Object.assign(fr,{'capture-robot-rocket':'Fusée de capture','uranium-235':'Uranium 235','iron-ore-mining':'Extraction de fer','copper-ore-mining':'Extraction de cuivre','iron-gear-wheel-recycling':'Recyclage des engrenages','advanced-circuit-recycling':'Recyclage des circuits rouges','low-density-structure-recycling':'Recyclage des structures','rocket-launcher':'Lance-roquettes','rail':'Rail','roboport':'Roboport','ice-platform':'Plateforme de glace','iron-gear-wheel':'Engrenage','big-mining-drill':'Grande foreuse','metallic-asteroid-crushing':'Broyage métallique','oxide-asteroid-crushing':'Broyage des oxydes','carbonic-asteroid-crushing':'Broyage carboné','solid-fuel-from-petroleum-gas':'Combustible à partir de gaz','solid-fuel-from-ammonia':'Combustible à partir d’ammoniac','nutrients-from-bioflux':'Nutriments de bioflux','jellynut-processing':'Traitement des noix','yumako-processing':'Traitement du yumako','boiler':'Chaudière','steam-engine':'Machine à vapeur','small-electric-pole':'Petit poteau','offshore-pump':'Pompe côtière'});
 const pic=k=>sprites.includes(k)?'<img alt="" class="item" src="i/'+k+'.png">':ico('gear',22);
 const planet=z=>['O','P'].includes(z)?pic(z==='O'?'space-platform-hub':'promethium-asteroid-chunk'):'<img class="planet" alt="" src="i/'+scene(z)+'.webp">';
@@ -83,6 +89,7 @@ function tasks(i){
  steps.push('Tester l’arrêt et la reprise avec des sorties libres.');
  return steps;
 }
+const victory=49; // Dernier jalon du parcours principal.
 const finished=i=>measured(i)&&studySteps(i).every(studied)&&tasks(i).every((_,j)=>check(i,j));
 const progress=i=>studySteps(i).filter(studied).length+tasks(i).filter((_,j)=>check(i,j)).length+Object.keys(getStage(i)[3]).filter((_,u)=>atGoal(i,u)).length;
 const required=i=>studySteps(i).length+tasks(i).length+Object.keys(getStage(i)[3]).length;

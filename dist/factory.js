@@ -79,7 +79,7 @@ function initRecipe(index=-1){
  const k=$('recipe').value,r=db[k];
  if(!r){$('recipeBody').innerHTML='<p>Aucun résultat</p>';return}
  const row=inspect().rows[index],s=getStage();
- $('recipeBody').innerHTML=`<p>${esc(r[0])} · ${fmt(r[1])} s par cycle · ${r[5].join(', ')||'Surface à vérifier en jeu'}</p>
+ $('recipeBody').innerHTML=`<p>${esc(names(k))} · ${fmt(r[1])} s par cycle · ${r[5].join(', ')||'Surface à vérifier en jeu'}</p>
  <div>Ingrédients</div><div class="ingredients">${pretty(r[2])}</div><div>Produits par cycle de base</div><div class="ingredients">${pretty(r[3])}</div>
  <div class="fields"><label>Machine<select id="machine" onchange="resetRecipe()">${r[4].map(m=>'<option value="'+m+'">'+names(m)+'</option>').join('')||'<option value="">Flux théorique</option>'}</select></label>
  <label>Produit<select id="out" onchange="solve()">${Object.keys(r[3]).map(o=>'<option value="'+o+'">'+names(o)+'</option>').join('')}</select></label>

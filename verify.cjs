@@ -159,6 +159,14 @@ async function verify(){
  assert.equal(migrateStudies(from20).research[edgeTech],'legacy');
  assert(!migrateStudies(empty()).research[edgeTech]);
  // Aquilo : 100 kW de chauffage par usine cryogénique.
+ // La cadence libre retrouve les paliers fixes.
+ for(const legend of [false,true]){
+  state=empty();state.legend=legend;
+  customTier(14400).forEach((r,j)=>{const m=inspect(105+j);assert.equal(r.count,m.total);assert(Math.abs(r.power-m.power)<=1e-6*m.power,r.name+" "+r.power+" "+m.power)});
+ }
+ for(const k of Object.keys(db)){assert(names(k));assert(!/undefined/.test(names(k)))}
+ for(const s of core)for(const r of s[6])assert(fr[r[0]]||r[0].endsWith('-recycling')||['Bioflux','Yumako','Grenade','Lithium'].includes(names(r[0])),r[0]);
+ assert(fs.existsSync('Nauvis-14400056.zip'));
  state=empty();state.i=42;
  const m43=inspect();
  assert(siteSpecific(42,m43).includes(fmt(total(Object.entries(m43.inventory).map(([k,n])=>n*mach[k].heating/1000)))));

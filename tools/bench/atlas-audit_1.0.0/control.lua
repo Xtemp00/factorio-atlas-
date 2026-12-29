@@ -19,7 +19,7 @@ script.on_init(function()
  local inv=game.create_inventory(1)
  local stack=inv[1]
  local imports={}
- log("ATLAS "..helpers.table_to_json({furn=defines.inventory.furnace_modules,am=defines.inventory.assembling_machine_modules,silo=defines.inventory.rocket_silo_modules}))
+ log("ATLAS "..helpers.table_to_json({modules=defines.inventory.crafter_modules}))
  for id,code in pairs(cfg.extra) do
   stack.clear()
   local status=stack.import_stack(code)

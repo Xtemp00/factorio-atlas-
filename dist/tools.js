@@ -11,7 +11,9 @@ function toolsMenu(){
 }
 function startGuide(){popup('Préparer la partie',`<h3>Space Age · 2.1.28</h3>
  <p><b>Pour utiliser le plan de Nauvis</b>, charge la sauvegarde 14400056 fournie avec le projet. La 2.1 place autrement les gisements de départ. La même graine dans une nouvelle partie donne une autre carte.</p>
- <p>Choisis « Sans ennemis », en conservant la génération des nids. Tu pourras récupérer les œufs sur les nids et les radeaux. Les démolisseurs sont absents, mais les astéroïdes exigent des défenses. Certains succès seront désactivés. Le mode pacifique conserve les créatures.</p>
+ <div class="inline"><a class="secondary" href="Nauvis-14400056.zip" download>${ico('save',17)} Télécharger la sauvegarde</a></div>
+ <p>Place le ZIP sans l’extraire dans le dossier « saves » de Factorio, puis charge la partie. Il s’agit d’une sauvegarde de la 2.0.77.</p>
+ <p><b>Pour créer ta propre carte</b>, choisis « Sans ennemis », en conservant la génération des nids. Tu pourras récupérer les œufs sur les nids et les radeaux. Les démolisseurs sont absents, mais les astéroïdes exigent des défenses. Certains succès seront désactivés. Le mode pacifique conserve les créatures.</p>
  <p>Coût technologique ×1, recettes de base, sans mod de production. Propositions pour les ressources disponibles : fréquence 100 %, taille 200 %, richesse 300 %. Eau par défaut, falaises désactivées. Réserve une zone pour les gares, l’atelier, la recherche et la réception du fret.</p>
  <label class="field">Graine et paramètres<input value="${esc(state.seed)}" oninput="state.seed=this.value;persist()" placeholder="Note ta graine ici"></label>
  <h3>Parcours de Benjamin</h3><p>Nauvis et orbite jusqu’à H 33, puis Fulgora, Gléba, retour sur Nauvis, Vulcanus et Aquilo. La victoire se joue au jalon 49. Les étapes 50 à 114 sont facultatives. Les heures cumulées servent de repères personnels.</p>
@@ -57,6 +59,31 @@ function freight(){
  $('res').innerHTML=`<div class="stats">${metric('Fioles par cycle',fmt(demand))}${metric('Navettes avec marge',fmt(up(demand*margin/c)))}${metric('Silos minimum avec marge',fmt(up(cycle*q/60000*margin)))}${metric('Fusées/min',fmt(q/1000))}</div>${notice}<p class="fine">Pour une seule liaison à 1 000 fioles par fusée. Le profil ${state.legend?'légendaire avec 4 P3 légendaires':'standard'} demande ${minCycle} s pour assembler 50 pièces, sans diffuseurs ni recherches de productivité. Intervalle cible de ${fmt(60000/q)} s par départ. Mesure le cycle complet entre deux lancements du même silo. Les 180 s par défaut servent d’exemple. Les fusées/min sont indiquées avant marge.</p>`
 }
 function metric(l,v){return '<div><b>'+v+'</b><small>'+l+'</small></div>'}
+// Dimensionne les neuf ateliers d'un palier pour une cadence libre.
+let freeRate=1000;
+try{const v=Number(localStorage.getItem('atlas-114-cadence'));if(v>=1&&v<=100000)freeRate=v}catch{}
+function customTier(q){
+ return core.slice(51,60).map((_,j)=>{
+  const i=51+j,m=inspect(i),k=q/levels[0];let count=0,power=0;
+  for(const r of m.rows){
+   const n=up(r.x*k),a=mach[r.m];
+   count+=n;power+=n*((a.drain||0)+(a.usage||0)*(1+.8*r.p))/1000;
+  }
+  return {i,name:m.s[2].split(' • ')[0],count,power,raw:Object.entries(m.s[7]).map(([id,n])=>[id,n*k]).sort((a,b)=>b[1]-a[1])};
+ });
+}
+function setFreeRate(input){
+ const q=num(input.value),ok=q>=1&&q<=100000;
+ if(!ok){$('freeTier').innerHTML='<p class="content">Choisis une cadence entre 1 et 100 000 fioles/min.</p>';return}
+ freeRate=q;try{localStorage.setItem('atlas-114-cadence',q)}catch{}
+ $('freeTier').innerHTML=freeTable();
+}
+function freeTable(){
+ const list=customTier(freeRate);
+ return table(['Atelier','Machines','Puissance MW','Principaux arrivages'],list.map(r=>['<button class="textAction" onclick="choose('+r.i+',1)">'+r.name+'</button>',fmt(r.count),fmt(r.power),
+  r.raw.slice(0,3).map(([k,n])=>names(k)+' <b>'+rate(k,n)+'</b>').join('<br>')]))+
+  `<p class="content fine">Total sans mutualisation : ${fmt(total(list.map(r=>r.count)))} machines et ${fmt(total(list.map(r=>r.power)))} MW pour une planète exportatrice de fioles. Les biochambres de Gléba consomment des nutriments au lieu d’électricité. Ajoute les autres silos, les bras, le chauffage et 15 % de marge.</p>`;
+}
 function mega(i){
  const tier=i>=51?Math.floor((i-51)/9):6,base=51+tier*9;
  const a=getStage(base+5),b=getStage(base+6);
@@ -65,6 +92,8 @@ function mega(i){
  <section class="card"><div class="cap">${ico('graph')}<h2>Sept paliers de production</h2></div>
  ${table(['Fioles/min','Fioles/s','Équiv. tapis turbo ×4','Fusées/min par planète','Total des quatre/min','Fer/s sur Nauvis','Machines sur Nauvis'],levels.map((_,j)=>tierRow(j)))}
  <p class="content fine">Le ratio de tapis est théorique, avec quatre objets par pile. Arrondis au supérieur et prévois une seconde ligne à 14 400 fioles/min pour garder une marge. Un palier regroupe neuf jalons. Les six sciences de Nauvis excluent le fret et les ateliers annexes. Une recherche ne consomme pas forcément les douze couleurs ensemble. Mesure les fioles réellement consommées sur une même technologie pour dimensionner tes laboratoires.</p></section>
+ <section class="card"><div class="cap">${ico('calc')}<h2>Ta propre cadence</h2></div>
+ <div class="content"><label class="field">Fioles par minute et par couleur<input type="number" inputmode="decimal" min="1" max="100000" value="${freeRate}" oninput="setFreeRate(this)"></label></div><div id="freeTier">${freeTable()}</div></section>
  <section class="card"><div class="cap">${ico('layers')}<h2>Impact du profil légendaire à 14 400 fioles/min</h2></div>
  <div class="content">${[[0,'iron-ore'],[0,'copper-ore'],[2,'scrap'],[3,'yumako'],[4,'tungsten-ore'],[5,'lithium-brine'],[7,'promethium-asteroid-chunk']].map(([n,k])=>{
   const x=core[105+n][7][k],y=legendary[54+n][7][k];return `<div class="comparison">${pic(k)}<div><div class="row"><strong>${names(k)}</strong><small>−${fmt(100*(1-y/x))} %</small></div><div class="pair"><span style="width:100%"></span><span style="width:${100*y/x}%"></span></div><div class="row"><small>Standard · ${fmt(x)}/s</small><small>Légendaire · ${fmt(y)}/s</small></div></div></div>`

@@ -1,6 +1,6 @@
 # Essais dans Factorio
 
-Ces trois mods servent à des mesures sur des cartes de test. Utilise une installation de test de Factorio Space Age 2.0.77 et un répertoire de mods séparé. La carte de Nauvis dépend de cette version. En 2.1, la même graine place autrement les gisements et l’essai `atlas-layout` ne correspond plus au terrain. Le banc des ateliers dégage une région et modifie le terrain. Chaque essai doit donc démarrer avec une carte neuve.
+Ces trois mods servent à des mesures sur des cartes de test. Prévois un répertoire de mods séparé. `atlas-audit` et `atlas-check` visent Factorio 2.1, mais n’y ont pas encore été exécutés : les résultats publiés viennent de la 2.0.77. `atlas-layout` reste réservé à la 2.0.77, car la 2.1 place autrement les gisements de la même graine. Le banc des ateliers dégage une région et modifie le terrain. Chaque essai doit donc démarrer avec une carte neuve.
 
 Depuis la racine, `python3 tools/rebuild.py` prépare les trois dossiers de mods et les entrées Lua dans `build/`. Les commandes suivantes utilisent Bash et supposent que la commande `factorio` est disponible. Les mesures sont écrites dans le dossier `script-output` de Factorio. Les fichiers de même nom sont remplacés à chaque exécution.
 

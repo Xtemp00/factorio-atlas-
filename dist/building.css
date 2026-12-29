@@ -90,3 +90,4 @@
 /* Changements de la 2.1 affichés sur les jalons concernés. */
 .news21{border-left:3px solid #6cb9ab}
 .news21 p{margin:0;padding:15px 22px 18px;line-height:1.5}
+#freeTier td:last-child{white-space:nowrap}

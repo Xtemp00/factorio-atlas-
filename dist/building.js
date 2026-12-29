@@ -198,7 +198,7 @@ function siteSpecific(i,m){
  }
  if(m.s[3]['agricultural-science-pack'])lines.push(`<b>À 85 % de fraîcheur</b> · prévois ${fmt(up(60*m.s[3]['agricultural-science-pack']/.85))} fioles/min pour une valeur équivalente à ${fmt(m.s[3]['agricultural-science-pack']*60)} fioles fraîches/min, hors bonus de laboratoire.`);
  if(m.s[8].stone&&z==='V')lines.push(`<b>Pierre excédentaire</b> · évacue ${fmt(m.s[8].stone)} pierres/s, soit ${fmt(up(m.s[8].stone*60*m.s[5]))} sur le test. Un rejet saturé immobilise aussi les métaux.`);
- if(z==='O'||z==='P')lines.push('<b>En orbite</b> · les fragments sont des besoins nets moyens. Les collecteurs, les défenses et les interruptions de trajet se dimensionnent avec les relevés en vol.');
+ if(z==='O'||z==='P')lines.push('<b>En orbite</b> · les fragments sont des besoins nets moyens. Les collecteurs, les défenses et les interruptions de trajet se dimensionnent avec les relevés en vol.','<b>Plans de vaisseaux</b> · ceux de la communauté datent de la 2.0. En 2.1, le poids freine la plateforme et les impacts sont calculés autrement. Fais un aller-retour à vide avant d’embarquer du fret.');
  if(z==='N'&&i<16){
   const boilers=up(m.power*1.15/1.8);
   const fuel=boilers*.45+(m.s[7].coal||0);
